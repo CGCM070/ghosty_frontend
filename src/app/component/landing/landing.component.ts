@@ -24,6 +24,6 @@ export class LandingComponent implements OnInit {
     // Redirigir a /auth después de 4 segundos (duración de la animación)
     setTimeout(() => {
       this.router.navigate(['/auth']);
-    }, 3300);
+    }, 3700);
   }
 }

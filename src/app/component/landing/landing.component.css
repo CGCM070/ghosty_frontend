@@ -30,7 +30,7 @@
 
 /* Pacman */
 .pacman {
-    width: 150px;
+    width: 180px;
     height: auto;
     animation: pacmanFloat 0.5s ease-in-out infinite alternate;
 }
@@ -44,61 +44,14 @@
     }
 }
 
-/* Animación de boca de Pacman */
-.pacman-mouth {
-    transform-origin: 75px 75px;
-    animation: mouthOpen 0.4s ease-in-out infinite alternate;
+/* Cuerpo de Pacman */
+.pacman-body {
+    transform-origin: 115.5px 144.5px;
 }
 
-@keyframes mouthOpen {
-    0% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(-15deg);
-    }
-}
-
-.pacman-top {
-    transform-origin: 75px 75px;
-    animation: topJaw 0.4s ease-in-out infinite alternate;
-}
-
-@keyframes topJaw {
-    0% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(-20deg);
-    }
-}
-
-.pacman-bottom {
-    transform-origin: 75px 75px;
-    animation: bottomJaw 0.4s ease-in-out infinite alternate;
-}
-
-@keyframes bottomJaw {
-    0% {
-        transform: rotate(0deg);
-    }
-    100% {
-        transform: rotate(20deg);
-    }
-}
-
-/* Parpadeo del ojo de Pacman */
+/* Ojo de Pacman */
 .pacman-eye {
-    animation: eyeBlink 3s infinite ease-in-out;
-}
-
-@keyframes eyeBlink {
-    0%, 92%, 100% {
-        r: 6;
-    }
-    96% {
-        r: 1;
-    }
+    transition: all 0.1s ease-in-out;
 }
 
 /* Ghosty huyendo */
