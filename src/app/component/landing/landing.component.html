@@ -1,0 +1,187 @@
+<div class="landing-container grid-pattern">
+  <!-- Capa oscura sobre el grid-pattern para suavizar las líneas -->
+  <div class="absolute inset-0 bg-black opacity-95"></div>
+
+  <div class="animation-wrapper">
+    <!-- Pacman SVG - Diseño clásico y minimalista -->
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="180"
+      height="225"
+      viewBox="-0.52 -0.52 53.04 53.04"
+      class="pacman"
+    >
+      <defs>
+        <!-- Gradiente radial para Pacman con colores amarillos/dorados -->
+        <radialGradient id="pacmanGradient" cx="40%" cy="40%" r="60%">
+          <stop offset="0%" stop-color="#FFF44F" />
+          <stop offset="30%" stop-color="#FFD700" />
+          <stop offset="60%" stop-color="#FFC700" />
+          <stop offset="100%" stop-color="#FFA500" />
+        </radialGradient>
+
+        <!-- Brillo superior para dar volumen 3D -->
+        <radialGradient id="pacmanHighlight" cx="35%" cy="30%" r="50%">
+          <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.7" />
+          <stop offset="40%" stop-color="#FFFFCC" stop-opacity="0.4" />
+          <stop offset="100%" stop-color="#FFD700" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Gradiente para el contorno -->
+        <linearGradient id="pacmanStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#FFA500" />
+          <stop offset="100%" stop-color="#FF8C00" />
+        </linearGradient>
+      </defs>
+
+      <g>
+        <!-- Puntos decorativos (opcional, originales del SVG) -->
+        <path 
+          fill="url(#pacmanGradient)" 
+          d="M41,27h-3c-0.552,0-1-0.448-1-1s0.448-1,1-1h3c0.552,0,1,0.448,1,1S41.552,27,41,27z"
+        />
+        <path 
+          fill="url(#pacmanGradient)" 
+          d="M51,27h-2c-0.552,0-1-0.448-1-1s0.448-1,1-1h2c0.552,0,1,0.448,1,1S51.552,27,51,27z"
+        />
+        
+        <!-- Cuerpo principal de Pacman (círculo con cuña cortada) -->
+        <path 
+          fill="url(#pacmanGradient)"
+          stroke="url(#pacmanStroke)"
+          stroke-width="1"
+          d="M44.385,44.385c-10.154,10.154-26.616,10.154-36.77,0s-10.154-26.616,0-36.77s26.616-10.154,36.77,0L26,26L44.385,44.385z"
+        />
+        
+        <!-- Capa de brillo superpuesta para efecto 3D -->
+        <path 
+          fill="url(#pacmanHighlight)"
+          opacity="0.6"
+          style="mix-blend-mode: screen"
+          d="M44.385,44.385c-10.154,10.154-26.616,10.154-36.77,0s-10.154-26.616,0-36.77s26.616-10.154,36.77,0L26,26L44.385,44.385z"
+        />
+        
+        <!-- Ojo de Pacman -->
+        <circle 
+          cx="23" 
+          cy="12" 
+          r="3" 
+          fill="#000000"
+        />
+        
+        <!-- Reflejo en el ojo -->
+        <circle 
+          cx="24.5" 
+          cy="10.5" 
+          r="1.2" 
+          fill="#FFFFFF"
+          opacity="0.9"
+        />
+      </g>
+    </svg>
+
+    <!-- Ghosty SVG -->
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="180"
+      height="225"
+      viewBox="0 0 231 289"
+      class="ghosty"
+    >
+      <defs>
+        <clipPath id="ghostShape">
+          <path
+            d="M20 120 
+               A95 95 0 0 1 210 120
+               V210 
+               Q210 230 195 240 
+               Q180 250 165 240 
+               Q150 230 135 240 
+               Q120 250 105 240 
+               Q90 230 75 240 
+               Q60 250 45 240 
+               Q30 230 20 210 Z"
+          />
+        </clipPath>
+
+        <linearGradient id="waveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="-20%" stop-color="#B4E1FF">
+            <animate
+              attributeName="offset"
+              values="-0.2;0.4;-0.2"
+              dur="8s"
+              repeatCount="indefinite"
+              calcMode="spline"
+              keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"
+            />
+          </stop>
+          <stop offset="30%" stop-color="#4A90E2">
+            <animate
+              attributeName="offset"
+              values="0.3;0.9;0.3"
+              dur="8s"
+              repeatCount="indefinite"
+              calcMode="spline"
+              keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"
+            />
+          </stop>
+          <stop offset="80%" stop-color="#2B4C7E">
+            <animate
+              attributeName="offset"
+              values="0.8;1.4;0.8"
+              dur="8s"
+              repeatCount="indefinite"
+              calcMode="spline"
+              keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"
+            />
+          </stop>
+        </linearGradient>
+
+        <radialGradient
+          id="metallicShine"
+          cx="50%"
+          cy="45%"
+          r="75%"
+          fx="45%"
+          fy="40%"
+        >
+          <stop offset="0%" stop-color="#FFFFFF" />
+          <stop offset="45%" stop-color="#C4CBD3" />
+          <stop offset="100%" stop-color="#737B88" />
+        </radialGradient>
+
+        <filter id="waveEffect">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.008 0.008"
+            numOctaves="2"
+            seed="1"
+          />
+          <feDisplacementMap
+            in="SourceGraphic"
+            in2="noise"
+            scale="15"
+            xChannelSelector="R"
+            yChannelSelector="G"
+          />
+        </filter>
+      </defs>
+
+      <g clip-path="url(#ghostShape)">
+        <rect width="100%" height="100%" fill="url(#waveGrad)" />
+        <rect
+          width="100%"
+          height="100%"
+          fill="url(#metallicShine)"
+          filter="url(#waveEffect)"
+          style="mix-blend-mode: soft-light"
+          opacity="0.7"
+        />
+      </g>
+
+      <!-- Ojos asustados -->
+      <ellipse cx="95" cy="135" rx="18" ry="26" fill="#000" />
+      <ellipse cx="140" cy="135" rx="18" ry="26" fill="#000" />
+    </svg>
+  </div>
+</div>

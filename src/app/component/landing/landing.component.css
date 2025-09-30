@@ -1,0 +1,71 @@
+.landing-container {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.animation-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    animation: moveRight 4s ease-in forwards;
+    position: absolute;
+    left: -300px;
+    z-index: 10;
+}
+
+/* Animación principal: mover hacia la derecha hasta salir de pantalla */
+@keyframes moveRight {
+    0% {
+        left: -300px;
+    }
+    100% {
+        left: calc(100vw + 300px);
+    }
+}
+
+/* Pacman */
+.pacman {
+    width: 180px;
+    height: auto;
+    animation: pacmanFloat 0.5s ease-in-out infinite alternate;
+}
+
+@keyframes pacmanFloat {
+    0% {
+        transform: translateY(0px);
+    }
+    100% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Cuerpo de Pacman */
+.pacman-body {
+    transform-origin: 115.5px 144.5px;
+}
+
+/* Ojo de Pacman */
+.pacman-eye {
+    transition: all 0.1s ease-in-out;
+}
+
+/* Ghosty huyendo */
+.ghosty {
+    width: 180px;
+    height: auto;
+    animation: ghostyFlee 0.3s ease-in-out infinite alternate;
+}
+
+@keyframes ghostyFlee {
+    0% {
+        transform: translateY(0px) scale(1, 1);
+    }
+    100% {
+        transform: translateY(-8px) scale(0.98, 1.02);
+    }
+}
