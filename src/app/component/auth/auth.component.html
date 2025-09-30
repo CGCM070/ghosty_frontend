@@ -45,14 +45,14 @@
             </h2>
             <p class="text-sm text-gray-300 relative h-12">
               <span
-                class="absolute inset-0 flex items-center justify-center text-center transition-all duration-300 ease-in-out"
+                class="absolute inset-0 flex items-center justify-center text-center transition-all duration-100 ease-in-out"
                 [class.opacity-0]="!isLogin"
                 [class.translate-y-2]="!isLogin"
               >
                 Ingresa tus credenciales para continuar
               </span>
               <span
-                class="absolute inset-0 flex items-center justify-center text-center transition-all duration-300 ease-in-out"
+                class="absolute inset-0 flex items-center justify-center text-center transition-all duration-100 ease-in-out"
                 [class.opacity-0]="isLogin"
                 [class.-translate-y-2]="isLogin"
               >
@@ -74,7 +74,7 @@
                 type="email"
                 name="email"
                 placeholder="tu@email.com"
-                class="w-full bg-[#222]/80 border border-gray-700 text-white placeholder-gray-500 p-1.5 rounded-md focus:outline-none focus-visible:outline-none focus:border-[#48B3DF] focus-visible:border-[#48B3DF] transition-shadow"
+                class="w-full bg-[#222]/80 border border-gray-700 text-white placeholder-gray-500 p-1.5 rounded-md focus:outline-none focus-visible:outline-none focus:border-[#48B3DF] focus-visible:border-[#48B3DF]"
               />
             </div>
             <div class="space-y-2">
@@ -88,11 +88,11 @@
                 type="password"
                 name="password"
                 placeholder="••••••••"
-                class="w-full bg-[#222]/80 border border-gray-700 text-white placeholder-gray-500 p-1.5 rounded-md focus:outline-none focus-visible:outline-none focus:border-[#48B3DF] focus-visible:border-[#48B3DF] focus:ring-0 focus-visible:ring-4 focus-visible:ring-[#48B3DF]/25 transition-shadow"
+                class="w-full bg-[#222]/80 border border-gray-700 text-white placeholder-gray-500 p-1.5 rounded-md focus:outline-none focus-visible:outline-none focus:border-[#48B3DF] focus-visible:border-[#48B3DF] focus:ring-0 focus-visible:ring-4 focus-visible:ring-[#48B3DF]/25"
               />
             </div>
             <div
-              class="space-y-2 transition-all duration-500 ease-in-out overflow-hidden"
+              class="space-y-2 transition-all duration-200 ease-in-out overflow-hidden"
               [class.max-h-0]="isLogin"
               [class.opacity-0]="isLogin"
               [class.pointer-events-none]="isLogin"
@@ -110,13 +110,13 @@
                 type="password"
                 name="confirmPassword"
                 placeholder="••••••••"
-                class="w-full bg-[#222]/80 border border-gray-700 text-white placeholder-gray-500 p-1.5 rounded-md focus:outline-none focus-visible:outline-none focus:border-[#48B3DF] focus-visible:border-[#48B3DF] focus:ring-0 focus-visible:ring-4 focus-visible:ring-[#48B3DF]/25 transition-shadow"
+                class="w-full bg-[#222]/80 border border-gray-700 text-white placeholder-gray-500 p-1.5 rounded-md focus:outline-none focus-visible:outline-none focus:border-[#48B3DF] focus-visible:border-[#48B3DF] focus:ring-0 focus-visible:ring-4 focus-visible:ring-[#48B3DF]/25"
                 [disabled]="isLogin"
               />
             </div>
             <button
               type="submit"
-              class="w-full bg-gradient-to-r from-[#48B3DF] to-[#4A90E2] hover:from-[#5AA0F2] hover:to-[#3B5C8E] text-white p-1.5 rounded-md font-medium transition-all duration-300 shadow-md hover:shadow-lg hover:shadow-[#4A90E2]/30 cursor-pointer"
+              class="w-full bg-gradient-to-r from-[#48B3DF] to-[#4A90E2] hover:from-[#5AA0F2] hover:to-[#3B5C8E] text-white p-1.5 rounded-md font-medium transition-all duration-200 shadow-md hover:shadow-lg hover:shadow-[#4A90E2]/30 cursor-pointer"
             >
               {{ isLogin ? "Iniciar Sesión" : "Crear Cuenta" }}
             </button>
