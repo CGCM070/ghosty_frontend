@@ -26,7 +26,7 @@
       </clipPath>
 
       <linearGradient id="waveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-        <stop offset="-20%" stop-color="#00F5FF">
+        <stop offset="-20%" stop-color="#B4E1FF">
           <animate
             attributeName="offset"
             values="-0.2;0.4;-0.2"
@@ -36,7 +36,7 @@
             keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"
           />
         </stop>
-        <stop offset="30%" stop-color="#00D9FF">
+        <stop offset="30%" stop-color="#4A90E2">
           <animate
             attributeName="offset"
             values="0.3;0.9;0.3"
@@ -46,7 +46,7 @@
             keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"
           />
         </stop>
-        <stop offset="80%" stop-color="#00B8D4">
+        <stop offset="80%" stop-color="#2B4C7E">
           <animate
             attributeName="offset"
             values="0.8;1.4;0.8"
@@ -57,6 +57,91 @@
           />
         </stop>
       </linearGradient>
+
+      <linearGradient id="silverBlueGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="-20%" stop-color="#FFFFFF">
+          <animate
+            attributeName="offset"
+            values="-0.2;0.4;-0.2"
+            dur="8s"
+            repeatCount="indefinite"
+            calcMode="spline"
+            keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"
+          />
+          <animate
+            attributeName="stop-color"
+            values="#FFFFFF;#E7ECF3;#FFFFFF"
+            dur="8s"
+            repeatCount="indefinite"
+          />
+        </stop>
+        <stop offset="30%" stop-color="#D0D6DE">
+          <animate
+            attributeName="offset"
+            values="0.3;0.9;0.3"
+            dur="8s"
+            repeatCount="indefinite"
+            calcMode="spline"
+            keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"
+          />
+          <animate
+            attributeName="stop-color"
+            values="#D0D6DE;#B8C2CD;#D0D6DE"
+            dur="8s"
+            repeatCount="indefinite"
+          />
+        </stop>
+        <stop offset="80%" stop-color="#8F98A7">
+          <animate
+            attributeName="offset"
+            values="0.8;1.4;0.8"
+            dur="8s"
+            repeatCount="indefinite"
+            calcMode="spline"
+            keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"
+          />
+          <animate
+            attributeName="stop-color"
+            values="#8F98A7;#7B8594;#8F98A7"
+            dur="8s"
+            repeatCount="indefinite"
+          />
+        </stop>
+      </linearGradient>
+
+      <radialGradient
+        id="metallicShine"
+        cx="50%"
+        cy="45%"
+        r="75%"
+        fx="45%"
+        fy="40%"
+      >
+        <stop offset="0%" stop-color="#FFFFFF">
+          <animate
+            attributeName="stop-color"
+            values="#FFFFFF;#F2F4F8;#FFFFFF"
+            dur="8s"
+            repeatCount="indefinite"
+          />
+        </stop>
+        <stop offset="45%" stop-color="#C4CBD3">
+          <animate
+            attributeName="stop-color"
+            values="#C4CBD3;#ADB5C0;#C4CBD3"
+            dur="8s"
+            repeatCount="indefinite"
+          />
+        </stop>
+        <stop offset="100%" stop-color="#737B88">
+          <animate
+            attributeName="stop-color"
+            values="#737B88;#666E7A;#737B88"
+            dur="8s"
+            repeatCount="indefinite"
+          />
+        </stop>
+      </radialGradient>
 
       <filter id="waveEffect">
         <feTurbulence
@@ -90,13 +175,6 @@
             keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"
           />
         </feDisplacementMap>
-        <feColorMatrix
-          type="matrix"
-          values="1.2 0 0 0 0
-                  0 1.15 0 0 0
-                  0 0 1.3 0 0
-                  0 0 0 1 0"
-        />
       </filter>
 
       <!-- Brillo adicional -->
@@ -106,11 +184,11 @@
         fill="url(#waveGrad)"
         filter="url(#waveEffect)"
         style="mix-blend-mode: soft-light"
-        opacity="0.85"
+        opacity="0.7"
       >
         <animate
           attributeName="opacity"
-          values="0.85;0.65;0.85"
+          values="0.7;0.5;0.7"
           dur="11s"
           repeatCount="indefinite"
         />
@@ -133,15 +211,15 @@
       <rect
         width="100%"
         height="100%"
-        fill="url(#waveGrad)"
+        fill="url(#metallicShine)"
         filter="url(#waveEffect)"
         style="mix-blend-mode: soft-light"
-        opacity="0.85"
+        opacity="0.7"
       >
         <animate
           attributeName="opacity"
-          values="0.85;0.65;0.85"
-          dur="4s"
+          values="0.7;0.5;0.7"
+          dur="11s"
           repeatCount="indefinite"
         />
         <animateTransform

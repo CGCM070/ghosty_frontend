@@ -10,73 +10,42 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100%;
+    height: 230px;
     width: 100%;
     background-color: transparent;
-    position: relative;
+    /* Make background transparent so it blends with components below */
+    /*border: solid salmon 2px;*/
+
 }
 
 .ghost {
-    width: 200px;
+    width: 180px;
+    /* Control the ghost size */
     height: auto;
+    animation: wave 20s ease-in-out infinite;
     transform-origin: center;
-    will-change: transform, left;
-    filter: drop-shadow(0 0 20px rgba(0, 217, 255, 0.6)) 
-            drop-shadow(0 0 40px rgba(0, 245, 255, 0.4));
 }
 
-/* Animación solo en desktop */
-@media (min-width: 768px) {
-    .ghost-container {
-        height: 280px;
-        overflow: visible;
+@keyframes wave {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
     }
 
-    .ghost {
-        position: absolute;
-        top: 50%;
-        left: -300px;
-        width: 280px;
-        animation: slideRight 12s linear infinite, wave 20s ease-in-out infinite;
-        filter: drop-shadow(0 0 25px rgba(0, 217, 255, 0.7)) 
-                drop-shadow(0 0 50px rgba(0, 245, 255, 0.5))
-                drop-shadow(0 0 80px rgba(0, 184, 212, 0.3));
+    25% {
+        transform: translateY(-15px) rotate(2deg);
     }
 
-    @keyframes slideRight {
-        0% {
-            left: -300px;
-            transform: translateY(-50%) rotate(0deg);
-        }
-
-        100% {
-            left: calc(100% + 100px);
-            transform: translateY(-50%) rotate(0deg);
-        }
+    50% {
+        transform: translateY(0) rotate(0deg);
     }
 
-    @keyframes wave {
-
-        0%,
-        100% {
-            transform: translateY(-50%) rotate(0deg);
-        }
-
-        25% {
-            transform: translateY(calc(-50% - 15px)) rotate(2deg);
-        }
-
-        50% {
-            transform: translateY(-50%) rotate(0deg);
-        }
-
-        75% {
-            transform: translateY(calc(-50% - 15px)) rotate(-2deg);
-        }
+    75% {
+        transform: translateY(-15px) rotate(-2deg);
     }
 }
 
-/* Animación de parpadeo de ojos */
 .eye-blink {
     animation: blink 3.5s infinite ease-in-out;
     transition: cx 0.15s ease-out, cy 0.15s ease-out;
@@ -93,4 +62,8 @@
     96% {
         ry: 3;
     }
+}
+
+.eye-blink {
+    transition: all 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
