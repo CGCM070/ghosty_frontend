@@ -48,7 +48,7 @@ export class GhostComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit(): void {
-    // No animation JS para gradiente (todo SVG) → nada aquí
+
   }
 
   ngOnDestroy(): void {
