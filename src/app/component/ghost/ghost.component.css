@@ -1,0 +1,69 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Contenedor del ghost */
+.ghost-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 230px;
+    width: 100%;
+    background-color: transparent;
+    /* Make background transparent so it blends with components below */
+    border: solid salmon 2px;
+
+}
+
+.ghost {
+    width: 180px;
+    /* Control the ghost size */
+    height: auto;
+    animation: wave 20s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes wave {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateY(-15px) rotate(2deg);
+    }
+
+    50% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    75% {
+        transform: translateY(-15px) rotate(-2deg);
+    }
+}
+
+.eye-blink {
+    animation: blink 3.5s infinite ease-in-out;
+    transition: cx 0.15s ease-out, cy 0.15s ease-out;
+}
+
+@keyframes blink {
+
+    0%,
+    92%,
+    100% {
+        ry: 26;
+    }
+
+    96% {
+        ry: 3;
+    }
+}
+
+.eye-blink {
+    transition: all 0.1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}

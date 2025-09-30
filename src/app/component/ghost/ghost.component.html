@@ -1,0 +1,169 @@
+<div class="ghost-container">
+  <svg
+    #svgElement
+    xmlns="http://www.w3.org/2000/svg"
+    width="231"
+    height="289"
+    viewBox="0 0 231 289"
+    class="w-full h-auto ghost"
+  >
+    <defs>
+      <!-- Silueta semicircular-->
+      <clipPath id="ghostShape">
+        <path
+          id="ghostPath"
+          d="M20 120 
+             A95 95 0 0 1 210 120
+             V210 
+             Q210 230 195 240 
+             Q180 250 165 240 
+             Q150 230 135 240 
+             Q120 250 105 240 
+             Q90 230 75 240 
+             Q60 250 45 240 
+             Q30 230 20 210 Z"
+        />
+      </clipPath>
+
+      <linearGradient id="waveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="-20%" stop-color="#B4E1FF">
+          <animate
+            attributeName="offset"
+            values="-0.2;0.4;-0.2"
+            dur="8s"
+            repeatCount="indefinite"
+            calcMode="spline"
+            keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"
+          />
+        </stop>
+        <stop offset="30%" stop-color="#4A90E2">
+          <animate
+            attributeName="offset"
+            values="0.3;0.9;0.3"
+            dur="8s"
+            repeatCount="indefinite"
+            calcMode="spline"
+            keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"
+          />
+        </stop>
+        <stop offset="80%" stop-color="#2B4C7E">
+          <animate
+            attributeName="offset"
+            values="0.8;1.4;0.8"
+            dur="8s"
+            repeatCount="indefinite"
+            calcMode="spline"
+            keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"
+          />
+        </stop>
+      </linearGradient>
+
+      <filter id="waveEffect">
+        <feTurbulence
+          type="fractalNoise"
+          baseFrequency="0.008 0.008"
+          numOctaves="2"
+          seed="1"
+        >
+          <animate
+            attributeName="baseFrequency"
+            dur="15s"
+            values="0.008 0.008;0.005 0.01;0.008 0.008"
+            repeatCount="indefinite"
+            calcMode="spline"
+            keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"
+          />
+        </feTurbulence>
+        <feDisplacementMap
+          in="SourceGraphic"
+          in2="noise"
+          scale="15"
+          xChannelSelector="R"
+          yChannelSelector="G"
+        >
+          <animate
+            attributeName="scale"
+            values="15;18;15"
+            dur="10s"
+            repeatCount="indefinite"
+            calcMode="spline"
+            keySplines="0.4 0 0.6 1; 0.4 0 0.6 1"
+          />
+        </feDisplacementMap>
+      </filter>
+
+      <!-- Brillo adicional -->
+      <rect
+        width="100%"
+        height="100%"
+        fill="url(#waveGrad)"
+        filter="url(#waveEffect)"
+        style="mix-blend-mode: soft-light"
+        opacity="0.7"
+      >
+        <animate
+          attributeName="opacity"
+          values="0.7;0.5;0.7"
+          dur="11s"
+          repeatCount="indefinite"
+        />
+        <animateTransform
+          attributeName="transform"
+          type="rotate"
+          from="0 115.5 144.5"
+          to="360 115.5 144.5"
+          dur="20s"
+          repeatCount="indefinite"
+        />
+      </rect>
+    </defs>
+
+    <!-- Grupo con opacidad ajustada -->
+    <g clip-path="url(#ghostShape)">
+      <!-- Capa base con gradiente -->
+      <rect width="100%" height="100%" fill="url(#waveGrad)" />
+
+      <rect
+        width="100%"
+        height="100%"
+        fill="url(#waveGrad)"
+        filter="url(#waveEffect)"
+        style="mix-blend-mode: soft-light"
+        opacity="0.7"
+      >
+        <animate
+          attributeName="opacity"
+          values="0.7;0.5;0.7"
+          dur="4s"
+          repeatCount="indefinite"
+        />
+        <animateTransform
+          attributeName="transform"
+          type="rotate"
+          from="0 115.5 144.5"
+          to="360 115.5 144.5"
+          dur="20s"
+          repeatCount="indefinite"
+        />
+      </rect>
+    </g>
+
+    <!-- Ojos  -->
+    <ellipse
+      [attr.cx]="leftEyePosition.cx"
+      [attr.cy]="leftEyePosition.cy - 20"
+      rx="18"
+      ry="26"
+      fill="#000"
+      class="eye-blink"
+    />
+    <ellipse
+      [attr.cx]="rightEyePosition.cx"
+      [attr.cy]="rightEyePosition.cy - 20"
+      rx="18"
+      ry="26"
+      fill="#000"
+      class="eye-blink"
+    />
+  </svg>
+</div>

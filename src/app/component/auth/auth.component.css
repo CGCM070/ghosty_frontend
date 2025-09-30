@@ -1,0 +1,11 @@
+.grid-pattern {
+    background-color: #060606;
+    background-image:
+        linear-gradient(rgb(255, 255, 255) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255) 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+.form-glow {
+    box-shadow: 0 0 15px rgba(74, 144, 226, 0.3);
+}
