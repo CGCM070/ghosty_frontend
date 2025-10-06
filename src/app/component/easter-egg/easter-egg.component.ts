@@ -3,12 +3,12 @@ import { Router } from '@angular/router';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 
 @Component({
-  selector: 'app-landing',
+  selector: 'app-easter-egg',
   imports: [CommonModule],
-  templateUrl: './landing.component.html',
-  styleUrl: './landing.component.css'
+  templateUrl: './easter-egg.component.html',
+  styleUrl: './easter-egg.component.css'
 })
-export class LandingComponent implements OnInit {
+export class EasterEggComponent implements OnInit {
   private isBrowser = false;
 
   constructor(
@@ -21,9 +21,9 @@ export class LandingComponent implements OnInit {
   ngOnInit(): void {
     if (!this.isBrowser) return;
 
-    // Redirigir a /auth después de 4 segundos (duración de la animación)
+    // Redirigir a dashboard después de la animación
     setTimeout(() => {
-      this.router.navigate(['/auth']);
+      this.router.navigate(['/dashboard']);
     }, 3000);
   }
 }

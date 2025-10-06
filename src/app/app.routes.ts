@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { GhostComponent } from './component/ghost/ghost.component';
 import { AuthComponent } from './component/auth/auth.component';
-import { LandingComponent } from './component/landing/landing.component';
+import { EasterEggComponent } from './component/easter-egg/easter-egg.component';
 import { DashboardComponent } from './component/dashboard/dashboard.component';
 import { ProtectedComponent } from './component/protected/protected.component';
 import { FreeComponent } from './component/free/free.component';
@@ -11,12 +11,14 @@ import { roleGuard } from './guards/role.guard';
 export const routes: Routes = [
     {
         path: '',
-        redirectTo: 'landing',
+        redirectTo: 'auth',
         pathMatch: 'full'
     },
     {
-        path: 'landing',
-        component: LandingComponent
+        path: 'easter-egg',
+        component: EasterEggComponent,
+        canActivate: [authGuard, roleGuard],
+        data: { roles: ['ROLE_ADMIN'] }
     },
     {
         path: 'ghost',

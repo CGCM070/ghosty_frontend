@@ -42,6 +42,7 @@ export class AuthComponent implements OnInit {
   toggleLogin() {
     this.isLogin = !this.isLogin;
     this.error = null;
+    this.loading = false;
     this.updateValidators();
     this.createUserForm.reset();
   }
