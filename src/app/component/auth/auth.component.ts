@@ -1,8 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
 import { GhostComponent } from "../ghost/ghost.component";
 import { ValidationService } from "../../service/validation.service";
+import { AuthService } from "../../service/auth.service";
+import { LoginRequest, RegisterRequest } from "../../models";
 
 @Component({
   selector: 'app-auth',
@@ -19,7 +22,9 @@ export class AuthComponent implements OnInit {
 
   constructor(
     private fb: FormBuilder,
-    private validationService: ValidationService
+    private validationService: ValidationService,
+    private authService: AuthService,
+    private router: Router
   ) {
     this.createUserForm = this.fb.group({
       name: [''],
@@ -112,19 +117,44 @@ export class AuthComponent implements OnInit {
     const formValue = this.createUserForm.value;
 
     if (this.isLogin) {
-      // Lógica de login
-      console.log('Login:', { email: formValue.email, password: formValue.password });
-      // TODO: Implementar servicio de autenticación
-    } else {
-      // Lógica de registro
-      console.log('Registro:', formValue);
-      // TODO: Implementar servicio de registro
-    }
+      // Login
+      const loginRequest: LoginRequest = {
+        email: formValue.email,
+        password: formValue.password
+      };
 
-    // Simular respuesta del servidor
-    setTimeout(() => {
-      this.loading = false;
-      // this.error = 'Error de ejemplo del backend';
-    }, 1000);
+      this.authService.login(loginRequest).subscribe({
+        next: (response) => {
+          console.log('Login successful:', response);
+          this.loading = false;
+          this.router.navigate(['/dashboard']);
+        },
+        error: (error) => {
+          console.error('Login error:', error);
+          this.loading = false;
+          this.error = error.error?.message || 'Login failed. Please check your credentials.';
+        }
+      });
+    } else {
+      // Register
+      const registerRequest: RegisterRequest = {
+        username: formValue.name,
+        email: formValue.email,
+        password: formValue.password
+      };
+
+      this.authService.register(registerRequest).subscribe({
+        next: (response) => {
+          console.log('Registration successful:', response);
+          this.loading = false;
+          this.router.navigate(['/dashboard']);
+        },
+        error: (error) => {
+          console.error('Registration error:', error);
+          this.loading = false;
+          this.error = error.error?.message || 'Registration failed. Please try again.';
+        }
+      });
+    }
   }
 }

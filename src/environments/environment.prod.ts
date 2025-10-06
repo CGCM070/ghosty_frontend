@@ -1,5 +1,5 @@
 export const environment = {
   production: true,
-  apiUrl: '*',
+  apiUrl: 'https://your-production-api.com/v1/api',
   // wsUrl: '*'
 };

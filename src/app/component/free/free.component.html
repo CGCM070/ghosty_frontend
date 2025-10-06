@@ -1,0 +1,120 @@
+<div class="min-h-screen grid-pattern flex items-center justify-center p-4">
+  <div class="w-full max-w-4xl">
+    <!-- Header -->
+    <div class="bg-black/80 border border-gray-800/50 backdrop-blur-sm rounded-lg shadow-2xl p-8 mb-6">
+      <div class="flex justify-between items-center mb-4">
+        <button
+          (click)="goBack()"
+          class="flex items-center text-gray-400 hover:text-white transition-all duration-200 cursor-pointer group">
+          <svg class="w-5 h-5 mr-2 group-hover:-translate-x-1 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+          </svg>
+          Back to Dashboard
+        </button>
+        <button
+          (click)="logout()"
+          class="px-4 py-2 bg-red-600/90 text-white rounded-lg hover:bg-red-700 transition-all duration-200 cursor-pointer hover:scale-105 active:scale-95">
+          Logout
+        </button>
+      </div>
+
+      <div class="text-center mb-8">
+        <div class="inline-flex items-center justify-center w-20 h-20 bg-green-500/20 border-2 border-green-500/30 rounded-full mb-4">
+          <svg class="w-10 h-10 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+        </div>
+        <h1 class="text-4xl font-bold text-white mb-3">Free Access Zone</h1>
+        <p class="text-lg text-gray-400">This area is accessible to all authenticated users</p>
+      </div>
+    </div>
+
+    <!-- Content Section -->
+    <div class="bg-black/80 border border-gray-800/50 backdrop-blur-sm rounded-lg shadow-2xl p-8 mb-6">
+      <h2 class="text-2xl font-bold text-white mb-4">Welcome to the Free Zone!</h2>
+      
+      <div class="space-y-4 text-gray-300">
+        <p>
+          Hello <span class="font-semibold text-green-400">{{ currentUser?.username }}</span>, 
+          you have successfully accessed the free zone. This area requires only authentication, 
+          no specific roles are needed.
+        </p>
+
+        <div class="bg-green-500/10 border-l-4 border-green-500 p-4 rounded">
+          <div class="flex">
+            <div class="flex-shrink-0">
+              <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+              </svg>
+            </div>
+            <div class="ml-3">
+              <p class="text-sm text-green-300">
+                <span class="font-semibold">Access Level:</span> This page only requires you to be authenticated. 
+                All logged-in users can view this content regardless of their roles.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 mt-6">
+          <div class="border border-gray-800/50 bg-gray-900/40 rounded-lg p-4 hover:border-green-500/30 transition-colors duration-200">
+            <h3 class="font-semibold text-white mb-2">🎯 Purpose</h3>
+            <p class="text-sm text-gray-400">
+              This zone demonstrates public content that's available to any authenticated user in your system.
+            </p>
+          </div>
+
+          <div class="border border-gray-800/50 bg-gray-900/40 rounded-lg p-4 hover:border-green-500/30 transition-colors duration-200">
+            <h3 class="font-semibold text-white mb-2">🔓 Security</h3>
+            <p class="text-sm text-gray-400">
+              Protected by authentication but not by role-based authorization. Perfect for general user content.
+            </p>
+          </div>
+
+          <div class="border border-gray-800/50 bg-gray-900/40 rounded-lg p-4 hover:border-green-500/30 transition-colors duration-200">
+            <h3 class="font-semibold text-white mb-2">📊 Use Cases</h3>
+            <p class="text-sm text-gray-400">
+              User profiles, general settings, public forums, shared resources, and community features.
+            </p>
+          </div>
+
+          <div class="border border-gray-800/50 bg-gray-900/40 rounded-lg p-4 hover:border-green-500/30 transition-colors duration-200">
+            <h3 class="font-semibold text-white mb-2">✨ Features</h3>
+            <p class="text-sm text-gray-400">
+              Full access to all standard features without needing elevated permissions or special roles.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- User Info Card -->
+    <div class="bg-gradient-to-r from-green-500/10 to-emerald-500/10 border border-green-500/20 rounded-lg shadow-lg p-6">
+      <h3 class="text-lg font-semibold text-white mb-3">Your Session Info</h3>
+      <div class="grid md:grid-cols-3 gap-4">
+        <div class="bg-black/60 border border-gray-800/50 rounded-lg p-4">
+          <p class="text-sm text-gray-400 mb-1">Username</p>
+          <p class="font-semibold text-white">{{ currentUser?.username || 'N/A' }}</p>
+        </div>
+        <div class="bg-black/60 border border-gray-800/50 rounded-lg p-4">
+          <p class="text-sm text-gray-400 mb-1">Email</p>
+          <p class="font-semibold text-white">{{ currentUser?.email || 'N/A' }}</p>
+        </div>
+        <div class="bg-black/60 border border-gray-800/50 rounded-lg p-4">
+          <p class="text-sm text-gray-400 mb-1">Roles</p>
+          <div class="flex flex-wrap gap-1">
+            @if (currentUser && currentUser.roles && currentUser.roles.length > 0) {
+              @for (role of currentUser.roles; track role) {
+                <span class="px-2 py-1 bg-green-500/20 text-green-400 border border-green-500/30 rounded text-xs font-medium">
+                  {{ role }}
+                </span>
+              }
+            } @else {
+              <span class="text-xs text-gray-500">No roles</span>
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
