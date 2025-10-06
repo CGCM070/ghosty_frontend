@@ -33,6 +33,10 @@ export class DashboardComponent implements OnInit {
     this.router.navigate(['/free']);
   }
 
+  navigateToEasterEgg(): void {
+    this.router.navigate(['/easter-egg']);
+  }
+
   logout(): void {
     this.authService.logout();
   }
