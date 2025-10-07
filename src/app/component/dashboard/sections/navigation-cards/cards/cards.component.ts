@@ -8,10 +8,11 @@ import { CommonModule } from '@angular/common';
   styleUrl: './cards.component.css'
 })
 export class CardsComponent {
-  @Input() cardType: 'free' | 'protected' = 'free';
+  @Input() cardType: 'free' | 'protected' | 'users' = 'free';
   @Input() hasAdminRole: boolean = false;
   @Output() navigateToFree = new EventEmitter<void>();
   @Output() navigateToProtected = new EventEmitter<void>();
+  @Output() navigateToUsers = new EventEmitter<void>();
 
   onFreeClick(): void {
     this.navigateToFree.emit();
@@ -19,5 +20,9 @@ export class CardsComponent {
 
   onProtectedClick(): void {
     this.navigateToProtected.emit();
+  }
+
+  onUsersClick(): void {
+    this.navigateToUsers.emit();
   }
 }

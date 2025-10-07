@@ -12,7 +12,7 @@ import { CommonModule } from '@angular/common';
 })
 export class NavigationCardsComponent implements OnInit {
   currentIndex: number = 0;
-  totalCards: number = 2;
+  totalCards: number = 3;
   hasAdminRole: boolean = false;
 
   constructor(
@@ -32,23 +32,29 @@ export class NavigationCardsComponent implements OnInit {
     this.router.navigate(['/free']);
   }
 
+  navigateToUsers(): void {
+    this.router.navigate(['/user-management']);
+  }
+
   hasRole(role: string): boolean {
     return this.authService.hasRole(role);
   }
 
   nextCard(): void {
-    if (this.currentIndex < this.totalCards - 1) {
-      this.currentIndex++;
-    }
+    // Navegación circular: si estamos en la última tarjeta, volver a la primera
+    this.currentIndex = (this.currentIndex + 1) % this.totalCards;
   }
 
   prevCard(): void {
-    if (this.currentIndex > 0) {
-      this.currentIndex--;
-    }
+    // Navegación circular: si estamos en la primera tarjeta, ir a la última
+    this.currentIndex = (this.currentIndex - 1 + this.totalCards) % this.totalCards;
   }
 
   goToCard(index: number): void {
     this.currentIndex = index;
+  }
+
+  getIndicatorArray(): number[] {
+    return Array.from({ length: this.totalCards }, (_, i) => i);
   }
 }

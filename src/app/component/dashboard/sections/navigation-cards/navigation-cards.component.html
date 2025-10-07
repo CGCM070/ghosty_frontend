@@ -1,5 +1,5 @@
 <!-- Navigation Cards Carousel -->
-<div class="relative w-full max-w-4xl mx-auto">
+<div class="relative w-full max-w-2xl mx-auto">
   <!-- Carousel Container -->
   <div class="overflow-hidden rounded-2xl">
     <div class="relative flex transition-transform duration-500 ease-in-out"
@@ -10,7 +10,8 @@
           cardType="free"
           [hasAdminRole]="hasAdminRole"
           (navigateToFree)="navigateToFree()"
-          (navigateToProtected)="navigateToProtected()">
+          (navigateToProtected)="navigateToProtected()"
+          (navigateToUsers)="navigateToUsers()">
         </app-cards>
       </div>
 
@@ -20,33 +21,39 @@
           cardType="protected"
           [hasAdminRole]="hasAdminRole"
           (navigateToFree)="navigateToFree()"
-          (navigateToProtected)="navigateToProtected()">
+          (navigateToProtected)="navigateToProtected()"
+          (navigateToUsers)="navigateToUsers()">
+        </app-cards>
+      </div>
+
+      <!-- Card 3: User Management -->
+      <div class="min-w-full px-2">
+        <app-cards
+          cardType="users"
+          [hasAdminRole]="hasAdminRole"
+          (navigateToFree)="navigateToFree()"
+          (navigateToProtected)="navigateToProtected()"
+          (navigateToUsers)="navigateToUsers()">
         </app-cards>
       </div>
     </div>
   </div>
 
-  <!-- Navigation Buttons -->
+  <!-- Navigation Buttons - Both sides always visible -->
   <div class="absolute top-1/2 -translate-y-1/2 left-0 right-0 flex justify-between px-0 pointer-events-none">
-    <!-- Previous Button -->
+    <!-- Previous Button (Left) -->
     <button
       (click)="prevCard()"
-      [disabled]="currentIndex === 0"
-      [class.opacity-0]="currentIndex === 0"
-      [class.pointer-events-none]="currentIndex === 0"
-      class="pointer-events-auto -translate-x-1/2 w-12 h-12 bg-black/80 border border-gray-700/50 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-black/90 hover:border-gray-600 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.4)] hover:shadow-[0_6px_16px_rgba(0,0,0,0.5)] disabled:cursor-not-allowed group">
+      class="pointer-events-auto -translate-x-1/2 w-12 h-12 bg-black/80 border border-gray-700/50 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-black/90 hover:border-gray-600 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.4)] hover:shadow-[0_6px_16px_rgba(0,0,0,0.5)] group">
       <svg class="w-6 h-6 group-hover:-translate-x-0.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
       </svg>
     </button>
 
-    <!-- Next Button -->
+    <!-- Next Button (Right) -->
     <button
       (click)="nextCard()"
-      [disabled]="currentIndex === totalCards - 1"
-      [class.opacity-0]="currentIndex === totalCards - 1"
-      [class.pointer-events-none]="currentIndex === totalCards - 1"
-      class="pointer-events-auto translate-x-1/2 w-12 h-12 bg-black/80 border border-gray-700/50 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-black/90 hover:border-gray-600 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.4)] hover:shadow-[0_6px_16px_rgba(0,0,0,0.5)] disabled:cursor-not-allowed group">
+      class="pointer-events-auto translate-x-1/2 w-12 h-12 bg-black/80 border border-gray-700/50 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-black/90 hover:border-gray-600 transition-all duration-300 shadow-[0_4px_12px_rgba(0,0,0,0.4)] hover:shadow-[0_6px_16px_rgba(0,0,0,0.5)] group">
       <svg class="w-6 h-6 group-hover:translate-x-0.5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
       </svg>
@@ -56,7 +63,7 @@
   <!-- Indicators -->
   <div class="flex justify-center gap-2 mt-6">
     <button
-      *ngFor="let i of [0, 1]"
+      *ngFor="let i of getIndicatorArray()"
       (click)="goToCard(i)"
       [class.bg-green-500]="currentIndex === i"
       [class.bg-gray-600]="currentIndex !== i"

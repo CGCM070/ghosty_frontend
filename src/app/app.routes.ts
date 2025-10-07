@@ -5,6 +5,7 @@ import { EasterEggComponent } from './component/dashboard/sections/easter-egg/ea
 import { DashboardComponent } from './component/dashboard/dashboard.component';
 import { ProtectedComponent } from './component/dashboard/sections/protected/protected.component';
 import { FreeComponent } from './component/dashboard/sections/free/free.component';
+import { UserManagementComponent } from './component/dashboard/sections/user-management/user-management.component';
 import { authGuard } from './guards/auth.guard';
 import { roleGuard } from './guards/role.guard';
 
@@ -41,6 +42,12 @@ export const routes: Routes = [
     {
         path: 'protected',
         component: ProtectedComponent,
+        canActivate: [authGuard, roleGuard],
+        data: { roles: ['ROLE_ADMIN'] }
+    },
+    {
+        path: 'user-management',
+        component: UserManagementComponent,
         canActivate: [authGuard, roleGuard],
         data: { roles: ['ROLE_ADMIN'] }
     }
