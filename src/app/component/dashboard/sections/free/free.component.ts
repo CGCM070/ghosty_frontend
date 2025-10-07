@@ -27,7 +27,5 @@ export class FreeComponent implements OnInit {
     this.router.navigate(['/dashboard']);
   }
 
-  logout(): void {
-    this.authService.logout();
-  }
+
 }

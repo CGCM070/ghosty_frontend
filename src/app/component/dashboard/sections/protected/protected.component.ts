@@ -28,12 +28,4 @@ export class ProtectedComponent implements OnInit {
   goBack(): void {
     this.router.navigate(['/dashboard']);
   }
-
-  logout(): void {
-    this.authService.logout();
-  }
-
-  hasRole(role: string): boolean {
-    return this.authService.hasRole(role);
-  }
 }
