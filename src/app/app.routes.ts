@@ -1,10 +1,10 @@
 import { Routes } from '@angular/router';
-import { GhostComponent } from './component/ghost/ghost.component';
+import { GhostComponent } from './component/auth/sections/ghost/ghost.component';
 import { AuthComponent } from './component/auth/auth.component';
-import { EasterEggComponent } from './component/easter-egg/easter-egg.component';
+import { EasterEggComponent } from './component/dashboard/sections/easter-egg/easter-egg.component';
 import { DashboardComponent } from './component/dashboard/dashboard.component';
-import { ProtectedComponent } from './component/protected/protected.component';
-import { FreeComponent } from './component/free/free.component';
+import { ProtectedComponent } from './component/dashboard/sections/protected/protected.component';
+import { FreeComponent } from './component/dashboard/sections/free/free.component';
 import { authGuard } from './guards/auth.guard';
 import { roleGuard } from './guards/role.guard';
 

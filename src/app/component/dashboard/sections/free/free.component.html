@@ -1,0 +1,78 @@
+<div class="min-h-screen grid-pattern flex items-center justify-center p-4">
+  <div class="w-full max-w-4xl">
+    <!-- Header -->
+
+
+    <!-- Content Section -->
+    <div class="bg-black/80 border border-gray-800/50 backdrop-blur-sm rounded-xl shadow-2xl p-8 mb-6">
+
+      <div class="flex flex-col sm:flex-row  justify-items-start  sm:justify-between items-center space-y-3 sm:space-y-0 ">
+        <h2 class="text-xl sm:text-2xl font-bold text-white ">Bienvenido a la Zona Libre</h2>
+
+        <div class="">
+          <button
+            (click)="goBack()"
+            class="flex items-center gap-2 px-2 py-1 sm:py-2  bg-gradient-to-br from-gray-800 to-gray-900 text-gray-300 border border-gray-700/50 rounded-xl hover:border-gray-600 transition-all duration-200 cursor-pointer shadow-[0_4px_12px_rgba(0,0,0,0.4)] hover:shadow-[0_6px_16px_rgba(0,0,0,0.5)] hover:-translate-y-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+            </svg>
+            <span class=""> Volver al Panel </span>
+          </button>
+        </div>
+      </div>
+
+
+      <div class="space-y-4 text-gray-300 mt-5">
+        <p>
+          Hola <span class="font-semibold text-green-400">{{ currentUser?.username }}</span>, has accedido exitosamente a la zona libre. Esta área solo requiere autenticación, no se necesitan roles específicos.
+        </p>
+
+        <div class="bg-green-500/10 border-l-4 border-green-500 p-4 rounded-xl">
+          <div class="flex">
+            <div class="flex-shrink-0">
+              <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"></path>
+              </svg>
+            </div>
+            <div class="ml-3">
+              <p class="text-sm text-green-300">
+                <span class="font-semibold">Nivel de Acceso:</span> Esta página solo requiere que estés autenticado. Todos los usuarios pueden ver este contenido independientemente de sus roles.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 mt-6">
+          <div class="border border-gray-800/50 bg-gray-900/40 rounded-xl p-4 hover:border-green-500/30 transition-colors duration-200 shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
+            <h3 class="font-semibold text-white mb-2">Propósito</h3>
+            <p class="text-sm text-gray-400">
+              Esta zona demuestra contenido público disponible para cualquier usuario autenticado en tu sistema.
+            </p>
+          </div>
+
+          <div class="border border-gray-800/50 bg-gray-900/40 rounded-xl p-4 hover:border-green-500/30 transition-colors duration-200 shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
+            <h3 class="font-semibold text-white mb-2">Seguridad</h3>
+            <p class="text-sm text-gray-400">
+              Protegido por autenticación pero no por autorización basada en roles. Perfecto para contenido general de usuarios.
+            </p>
+          </div>
+
+          <div class="border border-gray-800/50 bg-gray-900/40 rounded-xl p-4 hover:border-green-500/30 transition-colors duration-200 shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
+            <h3 class="font-semibold text-white mb-2">Casos de Uso</h3>
+            <p class="text-sm text-gray-400">
+              Perfiles de usuario, configuración general, foros públicos, recursos compartidos y funciones comunitarias.
+            </p>
+          </div>
+
+          <div class="border border-gray-800/50 bg-gray-900/40 rounded-xl p-4 hover:border-green-500/30 transition-colors duration-200 shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
+            <h3 class="font-semibold text-white mb-2">Características</h3>
+            <p class="text-sm text-gray-400">
+              Acceso completo a todas las funciones estándar sin necesidad de permisos elevados o roles especiales.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

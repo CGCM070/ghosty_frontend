@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { GhostComponent } from "../ghost/ghost.component";
+import { GhostComponent } from "./sections/ghost/ghost.component";
 import { ValidationService } from "../../service/validation.service";
 import { AuthService } from "../../service/auth.service";
 import { LoginRequest, RegisterRequest } from "../../models";
@@ -126,14 +126,13 @@ export class AuthComponent implements OnInit {
 
       this.authService.login(loginRequest).subscribe({
         next: (response) => {
-          console.log('Login successful:', response);
           this.loading = false;
           this.router.navigate(['/dashboard']);
         },
         error: (error) => {
           console.error('Login error:', error);
           this.loading = false;
-          this.error = error.error?.message || 'Login failed. Please check your credentials.';
+          this.error = error.error?.message || 'Credenciales Invalidas';
         }
       });
     } else {
@@ -146,14 +145,13 @@ export class AuthComponent implements OnInit {
 
       this.authService.register(registerRequest).subscribe({
         next: (response) => {
-          console.log('Registration successful:', response);
           this.loading = false;
           this.router.navigate(['/dashboard']);
         },
         error: (error) => {
           console.error('Registration error:', error);
           this.loading = false;
-          this.error = error.error?.message || 'Registration failed. Please try again.';
+          this.error = error.error?.message || 'Error en el Registro.';
         }
       });
     }

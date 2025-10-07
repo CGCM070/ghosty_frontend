@@ -1,0 +1,125 @@
+<div class="min-h-screen grid-pattern flex items-center justify-center p-4">
+  <div class="w-full max-w-4xl">
+
+    <!-- Access Granted Banner -->
+    <div
+      class="bg-gradient-to-r from-purple-500/20 to-indigo-600/20 border border-purple-500/30 rounded-xl shadow-2xl p-8 mb-6">
+      <div class="flex items-center flex-row-reverse sm:flex-row mb-4  justify-between sm:justify-start">
+        <svg class="w-6 h-6 sm:w-8 sm:h-8 mr-3 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
+          <path fill-rule="evenodd"
+                d="M6.267 3.455a3.066 3.066 0 001.745-.723 3.066 3.066 0 013.976 0 3.066 3.066 0 001.745.723 3.066 3.066 0 012.812 2.812c.051.643.304 1.254.723 1.745a3.066 3.066 0 010 3.976 3.066 3.066 0 00-.723 1.745 3.066 3.066 0 01-2.812 2.812 3.066 3.066 0 00-1.745.723 3.066 3.066 0 01-3.976 0 3.066 3.066 0 00-1.745-.723 3.066 3.066 0 01-2.812-2.812 3.066 3.066 0 00-.723-1.745 3.066 3.066 0 010-3.976 3.066 3.066 0 00.723-1.745 3.066 3.066 0 012.812-2.812zm7.44 5.252a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                clip-rule="evenodd"></path>
+        </svg>
+        <h2 class=" text-[20px] sm:text-2xl font-bold text-white text-center  ">Acceso Concedido</h2>
+      </div>
+      <p class="text-gray-300">
+        Felicidades <span class="font-semibold text-purple-400">{{ currentUser?.username }}</span>, tienes privilegios
+        de administrador para acceder a esta área protegida.
+      </p>
+    </div>
+
+    <!-- Main Content -->
+    <div class="bg-black/80 border border-gray-800/50 backdrop-blur-sm rounded-xl shadow-2xl p-8 mb-6">
+      <div
+        class="flex flex-col sm:flex-row  justify-items-start  sm:justify-between items-center space-y-3 sm:space-y-0 ">
+        <h2 class="text-xl sm:text-2xl font-bold text-white text-center break-words
+          ">Área de Contenido Restringido</h2>
+
+        <div class="">
+          <button
+            (click)="goBack()"
+            class="flex items-center gap-2 px-2 py-1 sm:py-2  bg-gradient-to-br from-gray-800 to-gray-900 text-gray-300 border border-gray-700/50 rounded-xl hover:border-gray-600 transition-all duration-200 cursor-pointer shadow-[0_4px_12px_rgba(0,0,0,0.4)] hover:shadow-[0_6px_16px_rgba(0,0,0,0.5)] hover:-translate-y-0.5">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                    d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+            </svg>
+            <span class=""> Volver al Panel </span>
+          </button>
+        </div>
+      </div>
+
+      <div class="space-y-4 text-gray-300 mt-5 ">
+        <p>
+          Esta es una zona protegida por roles que requiere permisos de administrador para acceder. Solo los usuarios
+          con ROLE_ADMIN pueden ver este contenido.
+        </p>
+
+        <div class="bg-purple-500/10 border-l-4 border-purple-500 p-4 rounded-xl">
+          <div class="flex">
+            <div class="flex-shrink-0">
+              <svg class="w-5 h-5 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                      d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z"
+                      clip-rule="evenodd"></path>
+              </svg>
+            </div>
+            <div class="ml-3">
+              <p class="text-sm text-purple-300">
+                <span class="font-semibold">Rol Requerido:</span> Esta página requiere ROLE_ADMIN. El RoleGuard valida
+                tus permisos antes de permitir el acceso.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-6">
+          <h3 class="font-semibold text-white mb-3">Tus Roles Activos:</h3>
+          <div class="flex flex-wrap gap-2">
+            @if (userRoles.length > 0) {
+              @for (role of userRoles; track role) {
+                <span
+                  class="px-4 py-2 bg-purple-500/20 text-purple-400 border border-purple-500/30 rounded-xl font-medium flex items-center shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
+                  <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd"
+                          d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                          clip-rule="evenodd"></path>
+                  </svg>
+                  {{ role }}
+                </span>
+              }
+            } @else {
+              <span class="text-gray-500">Sin roles asignados</span>
+            }
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-4 mt-6">
+          <div
+            class="border border-gray-800/50 bg-gray-900/40 rounded-xl p-4 hover:border-purple-500/30 transition-colors duration-200 shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
+            <h3 class="font-semibold text-white mb-2">Seguridad</h3>
+            <p class="text-sm text-gray-400">
+              Esta área está protegida por autorización basada en roles. Solo los administradores autorizados pueden
+              acceder a este contenido.
+            </p>
+          </div>
+
+          <div
+            class="border border-gray-800/50 bg-gray-900/40 rounded-xl p-4 hover:border-purple-500/30 transition-colors duration-200 shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
+            <h3 class="font-semibold text-white mb-2">Guardias</h3>
+            <p class="text-sm text-gray-400">
+              Los guardias de Angular validan tu token JWT y roles antes de permitir la navegación a esta ruta.
+            </p>
+          </div>
+
+          <div
+            class="border border-gray-800/50 bg-gray-900/40 rounded-xl p-4 hover:border-purple-500/30 transition-colors duration-200 shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
+            <h3 class="font-semibold text-white mb-2">Casos de Uso</h3>
+            <p class="text-sm text-gray-400">
+              Paneles de administración, datos sensibles, gestión de usuarios, configuración del sistema y operaciones
+              restringidas.
+            </p>
+          </div>
+
+          <div
+            class="border border-gray-800/50 bg-gray-900/40 rounded-xl p-4 hover:border-purple-500/30 transition-colors duration-200 shadow-[0_2px_8px_rgba(0,0,0,0.3)]">
+            <h3 class="font-semibold text-white mb-2">Validación JWT</h3>
+            <p class="text-sm text-gray-400">
+              Tu token se valida para verificar expiración y permisos en cada solicitud a través del interceptor JWT.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>

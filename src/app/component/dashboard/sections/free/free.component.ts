@@ -1,19 +1,18 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
-import { AuthService } from '../../service/auth.service';
-import { User } from '../../models';
+import { AuthService } from '../../../../service/auth.service';
+import { User } from '../../../../models';
 
 @Component({
-  selector: 'app-protected',
+  selector: 'app-free',
   standalone: true,
   imports: [CommonModule, RouterModule],
-  templateUrl: './protected.component.html',
-  styleUrl: './protected.component.css'
+  templateUrl: './free.component.html',
+  styleUrl: './free.component.css'
 })
-export class ProtectedComponent implements OnInit {
+export class FreeComponent implements OnInit {
   currentUser: User | null = null;
-  userRoles: string[] = [];
 
   constructor(
     private authService: AuthService,
@@ -22,7 +21,6 @@ export class ProtectedComponent implements OnInit {
 
   ngOnInit(): void {
     this.currentUser = this.authService.getCurrentUser();
-    this.userRoles = this.authService.getUserRoles();
   }
 
   goBack(): void {
@@ -31,9 +29,5 @@ export class ProtectedComponent implements OnInit {
 
   logout(): void {
     this.authService.logout();
-  }
-
-  hasRole(role: string): boolean {
-    return this.authService.hasRole(role);
   }
 }
