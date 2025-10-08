@@ -1,34 +1,98 @@
-<div class="bg-gray-900/50 px-6 py-4 border-t border-gray-800/50">
-  <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-    <div class="text-sm text-gray-400">
-      Mostrando {{ startItem }} a {{ endItem }} de {{ totalItems }} usuarios
+<div class="bg-gray-900/50 px-4 sm:px-6 py-3 sm:py-4 border-t border-gray-800/50">
+  <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <!-- Info text -->
+    <div class="text-xs sm:text-sm text-gray-400 text-center sm:text-left order-2 sm:order-1">
+      <span class="hidden sm:inline">Mostrando {{ startItem }} a {{ endItem }} de {{ totalItems }} usuarios</span>
+      <span class="sm:hidden">{{ startItem }}-{{ endItem }} de {{ totalItems }}</span>
     </div>
-    <div class="flex gap-2">
+    
+    <!-- Pagination controls -->
+    <div class="flex items-center justify-center gap-2 order-1 sm:order-2">
+      <!-- Previous button -->
       <button
         (click)="goToPage(currentPage - 1)"
         [disabled]="currentPage === 1"
         [class.opacity-50]="currentPage === 1"
         [class.cursor-not-allowed]="currentPage === 1"
-        class="px-4 py-2 bg-gray-800/50 border border-gray-700/50 text-white rounded-lg hover:bg-gray-700/50 transition-all duration-200 disabled:hover:bg-gray-800/50">
-        Anterior
+        class="px-3 py-2 sm:px-4 sm:py-2 text-xs sm:text-sm bg-gray-800/50 border border-gray-700/50 text-white rounded-lg hover:bg-gray-700/50 transition-all duration-200 disabled:hover:bg-gray-800/50">
+        <svg class="w-4 h-4 sm:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+        </svg>
+        <span class="hidden sm:inline">Anterior</span>
       </button>
+      
+      <!-- Page numbers -->
       <div class="flex gap-1">
-        <button
-          *ngFor="let page of [].constructor(totalPages); let i = index"
-          (click)="goToPage(i + 1)"
-          [class.bg-purple-600]="currentPage === i + 1"
-          [class.bg-gray-800]="currentPage !== i + 1"
-          class="px-4 py-2 border border-gray-700/50 text-white rounded-lg hover:bg-purple-500 transition-all duration-200">
-          {{ i + 1 }}
-        </button>
+        <!-- Mobile: Show only current page and total -->
+        <div class="flex items-center gap-1 sm:hidden">
+          <span class="px-3 py-2 text-xs bg-purple-600 border border-purple-500 text-white rounded-lg">
+            {{ currentPage }}
+          </span>
+          <span class="text-xs text-gray-400">/</span>
+          <span class="px-3 py-2 text-xs bg-gray-800/50 border border-gray-700/50 text-gray-400 rounded-lg">
+            {{ totalPages }}
+          </span>
+        </div>
+        
+        <!-- Desktop: Show all page buttons (if <= 7 pages) or smart pagination -->
+        <div class="hidden sm:flex gap-1">
+          <ng-container *ngIf="totalPages <= 7">
+            <button
+              *ngFor="let page of [].constructor(totalPages); let i = index"
+              (click)="goToPage(i + 1)"
+              [ngClass]="{'bg-purple-600 border-purple-500': currentPage === i + 1, 'bg-gray-800 border-gray-700/50': currentPage !== i + 1}"
+              class="px-4 py-2 text-sm border text-white rounded-lg hover:bg-purple-500 transition-all duration-200">
+              {{ i + 1 }}
+            </button>
+          </ng-container>
+          
+          <!-- Smart pagination for many pages -->
+          <ng-container *ngIf="totalPages > 7">
+            <!-- First page -->
+            <button
+              (click)="goToPage(1)"
+              [ngClass]="{'bg-purple-600 border-purple-500': currentPage === 1, 'bg-gray-800 border-gray-700/50': currentPage !== 1}"
+              class="px-4 py-2 text-sm border text-white rounded-lg hover:bg-purple-500 transition-all duration-200">
+              1
+            </button>
+            
+            <!-- Ellipsis if needed -->
+            <span *ngIf="currentPage > 3" class="px-2 py-2 text-gray-400">...</span>
+            
+            <!-- Pages around current -->
+            <button
+              *ngFor="let page of getVisiblePages()"
+              (click)="goToPage(page)"
+              [ngClass]="{'bg-purple-600 border-purple-500': currentPage === page, 'bg-gray-800 border-gray-700/50': currentPage !== page}"
+              class="px-4 py-2 text-sm border text-white rounded-lg hover:bg-purple-500 transition-all duration-200">
+              {{ page }}
+            </button>
+            
+            <!-- Ellipsis if needed -->
+            <span *ngIf="currentPage < totalPages - 2" class="px-2 py-2 text-gray-400">...</span>
+            
+            <!-- Last page -->
+            <button
+              (click)="goToPage(totalPages)"
+              [ngClass]="{'bg-purple-600 border-purple-500': currentPage === totalPages, 'bg-gray-800 border-gray-700/50': currentPage !== totalPages}"
+              class="px-4 py-2 text-sm border text-white rounded-lg hover:bg-purple-500 transition-all duration-200">
+              {{ totalPages }}
+            </button>
+          </ng-container>
+        </div>
       </div>
+      
+      <!-- Next button -->
       <button
         (click)="goToPage(currentPage + 1)"
         [disabled]="currentPage === totalPages"
         [class.opacity-50]="currentPage === totalPages"
         [class.cursor-not-allowed]="currentPage === totalPages"
-        class="px-4 py-2 bg-gray-800/50 border border-gray-700/50 text-white rounded-lg hover:bg-gray-700/50 transition-all duration-200 disabled:hover:bg-gray-800/50">
-        Siguiente
+        class="px-3 py-2 sm:px-4 sm:py-2 text-xs sm:text-sm bg-gray-800/50 border border-gray-700/50 text-white rounded-lg hover:bg-gray-700/50 transition-all duration-200 disabled:hover:bg-gray-800/50">
+        <svg class="w-4 h-4 sm:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+        </svg>
+        <span class="hidden sm:inline">Siguiente</span>
       </button>
     </div>
   </div>

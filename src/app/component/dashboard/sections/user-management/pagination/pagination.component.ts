@@ -27,4 +27,18 @@ export class PaginationComponent {
   get endItem(): number {
     return Math.min(this.currentPage * this.itemsPerPage, this.totalItems);
   }
+
+  getVisiblePages(): number[] {
+    const pages: number[] = [];
+    const start = Math.max(2, this.currentPage - 1);
+    const end = Math.min(this.totalPages - 1, this.currentPage + 1);
+    
+    for (let i = start; i <= end; i++) {
+      if (i !== 1 && i !== this.totalPages) {
+        pages.push(i);
+      }
+    }
+    
+    return pages;
+  }
 }
