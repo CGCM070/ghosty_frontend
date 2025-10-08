@@ -3,11 +3,24 @@ import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../../../service/auth.service';
 import { User } from '../../../../models';
+import { SearchActionsBarComponent } from './search-actions-bar/search-actions-bar.component';
+import { PaginationComponent } from './pagination/pagination.component';
+import { CreateUserFormComponent } from './create-user-form/create-user-form.component';
+import { EditUserFormComponent } from './edit-user-form/edit-user-form.component';
+import { DeleteUserModalComponent } from './delete-user-modal/delete-user-modal.component';
 
 @Component({
   selector: 'app-user-management',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [
+    CommonModule,
+    RouterModule,
+    SearchActionsBarComponent,
+    PaginationComponent,
+    CreateUserFormComponent,
+    EditUserFormComponent,
+    DeleteUserModalComponent
+  ],
   templateUrl: './user-management.component.html',
   styleUrl: './user-management.component.css'
 })
@@ -17,6 +30,12 @@ export class UserManagementComponent implements OnInit {
   filteredUsers: any[] = [];
   searchTerm: string = '';
   isLoading: boolean = true;
+
+  // Modal states
+  showCreateForm: boolean = false;
+  showEditForm: boolean = false;
+  showDeleteModal: boolean = false;
+  selectedUser: any = null;
 
   // Exponer Math para uso en el template
   Math = Math;
@@ -48,7 +67,7 @@ export class UserManagementComponent implements OnInit {
   }
 
   generateMockUsers(): any[] {
-    const roles = ['ROLE_USER', 'ROLE_ADMIN', 'ROLE_MODERATOR'];
+    const roles = ['ROLE_USER', 'ROLE_ADMIN'];
     const statuses = ['Activo', 'Inactivo', 'Suspendido'];
     return Array.from({ length: 25 }, (_, i) => ({
       id: i + 1,
@@ -90,19 +109,6 @@ export class UserManagementComponent implements OnInit {
     }
   }
 
-  getStatusColor(status: string): string {
-    switch (status) {
-      case 'Activo':
-        return 'bg-green-500/20 text-green-400 border-green-500/30';
-      case 'Inactivo':
-        return 'bg-gray-500/20 text-gray-400 border-gray-500/30';
-      case 'Suspendido':
-        return 'bg-red-500/20 text-red-400 border-red-500/30';
-      default:
-        return 'bg-gray-500/20 text-gray-400 border-gray-500/30';
-    }
-  }
-
   getRoleBadgeColor(role: string): string {
     switch (role) {
       case 'ROLE_ADMIN':
@@ -116,14 +122,64 @@ export class UserManagementComponent implements OnInit {
     }
   }
 
+  openCreateForm(): void {
+    this.showCreateForm = true;
+  }
+
+  closeCreateForm(): void {
+    this.showCreateForm = false;
+  }
+
+  handleCreateUser(userData: any): void {
+    console.log('Crear usuario:', userData);
+    // TODO: Implementar creación de usuario con el servicio
+    this.closeCreateForm();
+  }
+
   editUser(userId: number): void {
-    console.log('Editar usuario:', userId);
-    // TODO: Implementar edición de usuario
+    this.selectedUser = this.users.find(u => u.id === userId);
+    if (this.selectedUser) {
+      this.showEditForm = true;
+    }
+  }
+
+  closeEditForm(): void {
+    this.showEditForm = false;
+    this.selectedUser = null;
+  }
+
+  handleEditUser(userData: any): void {
+    console.log('Editar usuario:', userData);
+    // TODO: Implementar edición de usuario con el servicio
+    this.closeEditForm();
   }
 
   deleteUser(userId: number): void {
+    this.selectedUser = this.users.find(u => u.id === userId);
+    if (this.selectedUser) {
+      this.showDeleteModal = true;
+    }
+  }
+
+  closeDeleteModal(): void {
+    this.showDeleteModal = false;
+    this.selectedUser = null;
+  }
+
+  handleDeleteUser(userId: number): void {
     console.log('Eliminar usuario:', userId);
-    // TODO: Implementar eliminación de usuario
+    // TODO: Implementar eliminación de usuario con el servicio
+    // Por ahora, eliminar del array local
+    this.users = this.users.filter(u => u.id !== userId);
+    this.filteredUsers = this.filteredUsers.filter(u => u.id !== userId);
+    this.totalPages = Math.ceil(this.filteredUsers.length / this.itemsPerPage);
+    
+    // Ajustar página actual si es necesario
+    if (this.currentPage > this.totalPages && this.totalPages > 0) {
+      this.currentPage = this.totalPages;
+    }
+    
+    this.closeDeleteModal();
   }
 
   goBack(): void {

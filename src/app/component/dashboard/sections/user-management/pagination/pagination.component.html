@@ -1,0 +1,35 @@
+<div class="bg-gray-900/50 px-6 py-4 border-t border-gray-800/50">
+  <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+    <div class="text-sm text-gray-400">
+      Mostrando {{ startItem }} a {{ endItem }} de {{ totalItems }} usuarios
+    </div>
+    <div class="flex gap-2">
+      <button
+        (click)="goToPage(currentPage - 1)"
+        [disabled]="currentPage === 1"
+        [class.opacity-50]="currentPage === 1"
+        [class.cursor-not-allowed]="currentPage === 1"
+        class="px-4 py-2 bg-gray-800/50 border border-gray-700/50 text-white rounded-lg hover:bg-gray-700/50 transition-all duration-200 disabled:hover:bg-gray-800/50">
+        Anterior
+      </button>
+      <div class="flex gap-1">
+        <button
+          *ngFor="let page of [].constructor(totalPages); let i = index"
+          (click)="goToPage(i + 1)"
+          [class.bg-purple-600]="currentPage === i + 1"
+          [class.bg-gray-800]="currentPage !== i + 1"
+          class="px-4 py-2 border border-gray-700/50 text-white rounded-lg hover:bg-purple-500 transition-all duration-200">
+          {{ i + 1 }}
+        </button>
+      </div>
+      <button
+        (click)="goToPage(currentPage + 1)"
+        [disabled]="currentPage === totalPages"
+        [class.opacity-50]="currentPage === totalPages"
+        [class.cursor-not-allowed]="currentPage === totalPages"
+        class="px-4 py-2 bg-gray-800/50 border border-gray-700/50 text-white rounded-lg hover:bg-gray-700/50 transition-all duration-200 disabled:hover:bg-gray-800/50">
+        Siguiente
+      </button>
+    </div>
+  </div>
+</div>

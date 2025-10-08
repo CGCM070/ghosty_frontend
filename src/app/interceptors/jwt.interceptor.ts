@@ -39,7 +39,8 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
       }
 
       // Handle 403 Forbidden errors (insufficient permissions)
-      if (error.status === 403) {
+      // Don't redirect on login/register endpoints as 403 is expected for invalid credentials
+      if (error.status === 403 && !req.url.includes('/auth/')) {
         console.warn('Forbidden: Insufficient permissions');
         router.navigate(['/']);
       }
