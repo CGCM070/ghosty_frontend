@@ -2,7 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Router, RouterModule } from '@angular/router';
 import { AuthService } from '../../../../service/auth.service';
-import { User } from '../../../../models';
+import { UserService } from '../../../../service/user.service';
+import { User, UserResponse, CreateUserRequest, UpdateUserRequest } from '../../../../models';
 import { SearchActionsBarComponent } from './search-actions-bar/search-actions-bar.component';
 import { PaginationComponent } from './pagination/pagination.component';
 import { CreateUserFormComponent } from './create-user-form/create-user-form.component';
@@ -26,8 +27,8 @@ import { DeleteUserModalComponent } from './delete-user-modal/delete-user-modal.
 })
 export class UserManagementComponent implements OnInit {
   currentUser: User | null = null;
-  users: any[] = [];
-  filteredUsers: any[] = [];
+  users: UserResponse[] = [];
+  filteredUsers: UserResponse[] = [];
   searchTerm: string = '';
   isLoading: boolean = true;
 
@@ -35,18 +36,20 @@ export class UserManagementComponent implements OnInit {
   showCreateForm: boolean = false;
   showEditForm: boolean = false;
   showDeleteModal: boolean = false;
-  selectedUser: any = null;
+  selectedUser: UserResponse | null = null;
 
   // Exponer Math para uso en el template
   Math = Math;
 
   // Paginación
-  currentPage: number = 1;
+  currentPage: number = 0; // Backend usa 0-based
   itemsPerPage: number = 10;
   totalPages: number = 1;
+  totalElements: number = 0;
 
   constructor(
     private authService: AuthService,
+    private userService: UserService,
     private router: Router
   ) {}
 
@@ -56,57 +59,45 @@ export class UserManagementComponent implements OnInit {
   }
 
   loadUsers(): void {
-    // TODO: Implementar cuando el servicio esté disponible
-    // Por ahora, datos de ejemplo
-    setTimeout(() => {
-      this.users = this.generateMockUsers();
-      this.filteredUsers = [...this.users];
-      this.totalPages = Math.ceil(this.filteredUsers.length / this.itemsPerPage);
-      this.isLoading = false;
-    }, 1000);
-  }
-
-  generateMockUsers(): any[] {
-    const roles = ['ROLE_USER', 'ROLE_ADMIN'];
-    const statuses = ['Activo', 'Inactivo', 'Suspendido'];
-    return Array.from({ length: 25 }, (_, i) => ({
-      id: i + 1,
-      username: `usuario${i + 1}`,
-      email: `usuario${i + 1}@example.com`,
-      roles: [roles[Math.floor(Math.random() * roles.length)]],
-      status: statuses[Math.floor(Math.random() * statuses.length)],
-      createdAt: new Date(Date.now() - Math.random() * 365 * 24 * 60 * 60 * 1000).toISOString()
-    }));
+    this.isLoading = true;
+    this.userService.getUsers(this.currentPage, this.itemsPerPage).subscribe({
+      next: (response) => {
+        this.users = response.content;
+        this.filteredUsers = [...this.users];
+        this.totalPages = response.totalPages;
+        this.totalElements = response.totalElements;
+        this.isLoading = false;
+      },
+      error: (error) => {
+        console.error('Error loading users:', error);
+        this.isLoading = false;
+      }
+    });
   }
 
   searchUsers(event: Event): void {
     const target = event.target as HTMLInputElement;
     this.searchTerm = target.value.toLowerCase();
-    
+
     if (this.searchTerm) {
       this.filteredUsers = this.users.filter(user =>
         user.username.toLowerCase().includes(this.searchTerm) ||
         user.email.toLowerCase().includes(this.searchTerm) ||
-        user.roles.some((role: string) => role.toLowerCase().includes(this.searchTerm))
+        user.rol.toLowerCase().includes(this.searchTerm)
       );
     } else {
       this.filteredUsers = [...this.users];
     }
-    
-    this.currentPage = 1;
-    this.totalPages = Math.ceil(this.filteredUsers.length / this.itemsPerPage);
   }
 
-  get paginatedUsers(): any[] {
-    const start = (this.currentPage - 1) * this.itemsPerPage;
-    const end = start + this.itemsPerPage;
-    return this.filteredUsers.slice(start, end);
+  get paginatedUsers(): UserResponse[] {
+    return this.filteredUsers;
   }
 
   goToPage(page: number): void {
-    if (page >= 1 && page <= this.totalPages) {
-      this.currentPage = page;
-    }
+    // Convertir de 1-based (UI) a 0-based (backend)
+    this.currentPage = page - 1;
+    this.loadUsers();
   }
 
   getRoleBadgeColor(role: string): string {
@@ -131,14 +122,29 @@ export class UserManagementComponent implements OnInit {
   }
 
   handleCreateUser(userData: any): void {
-    console.log('Crear usuario:', userData);
-    // TODO: Implementar creación de usuario con el servicio
-    this.closeCreateForm();
+    const createRequest: CreateUserRequest = {
+      username: userData.username,
+      email: userData.email,
+      password: userData.password,
+      rol: userData.rol
+    };
+
+    this.userService.createUser(createRequest).subscribe({
+      next: (response) => {
+        console.log('Usuario creado exitosamente:', response);
+        this.closeCreateForm();
+        this.loadUsers(); // Recargar la lista de usuarios
+      },
+      error: (error) => {
+        console.error('Error al crear usuario:', error);
+      }
+    });
   }
 
   editUser(userId: number): void {
-    this.selectedUser = this.users.find(u => u.id === userId);
-    if (this.selectedUser) {
+    const user = this.users.find(u => u.id === userId);
+    if (user) {
+      this.selectedUser = user;
       this.showEditForm = true;
     }
   }
@@ -149,14 +155,29 @@ export class UserManagementComponent implements OnInit {
   }
 
   handleEditUser(userData: any): void {
-    console.log('Editar usuario:', userData);
-    // TODO: Implementar edición de usuario con el servicio
-    this.closeEditForm();
+    if (!this.selectedUser) return;
+
+    const updateRequest: UpdateUserRequest = {
+      username: userData.username,
+      email: userData.email
+    };
+
+    this.userService.updateUser(this.selectedUser.id, updateRequest).subscribe({
+      next: (response) => {
+        console.log('Usuario actualizado exitosamente:', response);
+        this.closeEditForm();
+        this.loadUsers(); // Recargar la lista de usuarios
+      },
+      error: (error) => {
+        console.error('Error al actualizar usuario:', error);
+      }
+    });
   }
 
   deleteUser(userId: number): void {
-    this.selectedUser = this.users.find(u => u.id === userId);
-    if (this.selectedUser) {
+    const user = this.users.find(u => u.id === userId);
+    if (user) {
+      this.selectedUser = user;
       this.showDeleteModal = true;
     }
   }
@@ -167,19 +188,17 @@ export class UserManagementComponent implements OnInit {
   }
 
   handleDeleteUser(userId: number): void {
-    console.log('Eliminar usuario:', userId);
-    // TODO: Implementar eliminación de usuario con el servicio
-    // Por ahora, eliminar del array local
-    this.users = this.users.filter(u => u.id !== userId);
-    this.filteredUsers = this.filteredUsers.filter(u => u.id !== userId);
-    this.totalPages = Math.ceil(this.filteredUsers.length / this.itemsPerPage);
-    
-    // Ajustar página actual si es necesario
-    if (this.currentPage > this.totalPages && this.totalPages > 0) {
-      this.currentPage = this.totalPages;
-    }
-    
-    this.closeDeleteModal();
+    this.userService.deleteUser(userId).subscribe({
+      next: () => {
+        console.log('Usuario eliminado exitosamente');
+        this.closeDeleteModal();
+        this.loadUsers(); // Recargar la lista de usuarios
+      },
+      error: (error) => {
+        console.error('Error al eliminar usuario:', error);
+        this.closeDeleteModal();
+      }
+    });
   }
 
   goBack(): void {

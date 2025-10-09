@@ -76,7 +76,7 @@
                 </button>
               </div>
             </div>
-            
+
             <!-- Email -->
             <div class="flex items-center mb-2 text-sm">
               <svg class="w-4 h-4 text-gray-500 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -84,24 +84,23 @@
               </svg>
               <span class="text-gray-300 truncate">{{ user.email }}</span>
             </div>
-            
+
             <!-- Roles -->
             <div class="flex items-center">
               <svg class="w-4 h-4 text-gray-500 mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
               </svg>
               <div class="flex flex-wrap gap-1">
-                <span *ngFor="let role of user.roles"
-                      [class]="getRoleBadgeColor(role)"
+                <span [class]="getRoleBadgeColor(user.rol)"
                       class="inline-flex px-2 py-1 text-xs font-semibold rounded-lg border">
-                  {{ role.replace('ROLE_', '') }}
+                  {{ user.rol.replace('ROLE_', '') }}
                 </span>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Desktop: Table Layout (sm and up) -->
+        <!-- Desktop: Table Layout  -->
         <div class="hidden sm:block">
           <!-- Table Header -->
           <div class="bg-gray-900/50 border-b border-gray-800/50">
@@ -132,7 +131,7 @@
                 <div class="col-span-1">
                   <span class="text-sm text-gray-300">#{{ user.id }}</span>
                 </div>
-                
+
                 <!-- Usuario -->
                 <div class="col-span-3">
                   <div class="flex items-center">
@@ -144,23 +143,22 @@
                     </div>
                   </div>
                 </div>
-                
+
                 <!-- Email -->
                 <div class="col-span-3">
                   <span class="text-sm text-gray-300 break-all">{{ user.email }}</span>
                 </div>
-                
+
                 <!-- Roles -->
                 <div class="col-span-2">
                   <div class="flex flex-wrap gap-1">
-                    <span *ngFor="let role of user.roles"
-                          [class]="getRoleBadgeColor(role)"
+                    <span [class]="getRoleBadgeColor(user.rol)"
                           class="inline-flex px-3 py-1 text-xs font-semibold rounded-lg border">
-                      {{ role.replace('ROLE_', '') }}
+                      {{ user.rol.replace('ROLE_', '') }}
                     </span>
                   </div>
                 </div>
-                
+
                 <!-- Acciones -->
                 <div class="col-span-3">
                   <div class="flex justify-center gap-2">
@@ -198,11 +196,11 @@
 
       <!-- Pagination Component -->
       <app-pagination
-        *ngIf="!isLoading && filteredUsers.length > 0"
-        [currentPage]="currentPage"
+        *ngIf="!isLoading && totalElements > 0"
+        [currentPage]="currentPage + 1"
         [totalPages]="totalPages"
         [itemsPerPage]="itemsPerPage"
-        [totalItems]="filteredUsers.length"
+        [totalItems]="totalElements"
         (pageChange)="goToPage($event)">
       </app-pagination>
     </div>

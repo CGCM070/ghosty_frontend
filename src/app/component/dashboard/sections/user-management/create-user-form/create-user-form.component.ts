@@ -77,7 +77,7 @@ export class CreateUserFormComponent implements OnInit {
       username: formValue.username,
       email: formValue.email,
       password: formValue.password,
-      roles: [this.selectedRole]
+      rol: this.selectedRole
     };
 
     this.submit.emit(userData);

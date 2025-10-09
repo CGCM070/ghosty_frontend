@@ -15,8 +15,7 @@ export class EditUserFormComponent implements OnInit, OnChanges {
   @Output() submit = new EventEmitter<any>();
 
   editUserForm: FormGroup;
-  availableRoles = ['ROLE_USER', 'ROLE_ADMIN'];
-  selectedRoles: string[] = [];
+  currentRole: string = '';
   userId: number = 0;
 
   constructor(
@@ -38,7 +37,7 @@ export class EditUserFormComponent implements OnInit, OnChanges {
         username: this.user.username,
         email: this.user.email
       });
-      this.selectedRoles = [...this.user.roles];
+      this.currentRole = this.user.rol;
     }
   }
 
@@ -59,7 +58,7 @@ export class EditUserFormComponent implements OnInit, OnChanges {
   }
 
   onSubmit(): void {
-    if (this.editUserForm.invalid || this.selectedRoles.length === 0) {
+    if (this.editUserForm.invalid) {
       // Marcar todos los campos como touched para mostrar errores
       Object.keys(this.editUserForm.controls).forEach(key => {
         this.editUserForm.get(key)?.markAsTouched();
@@ -71,23 +70,20 @@ export class EditUserFormComponent implements OnInit, OnChanges {
     const userData = {
       id: this.userId,
       username: formValue.username,
-      email: formValue.email,
-      roles: [...this.selectedRoles]
+      email: formValue.email
     };
 
     this.submit.emit(userData);
   }
 
-  toggleRole(role: string): void {
-    const index = this.selectedRoles.indexOf(role);
-    if (index > -1) {
-      this.selectedRoles.splice(index, 1);
-    } else {
-      this.selectedRoles.push(role);
+  getRoleBadgeColor(role: string): string {
+    switch (role) {
+      case 'ROLE_ADMIN':
+        return 'bg-purple-500/20 text-purple-400 border-purple-500/30';
+      case 'ROLE_USER':
+        return 'bg-green-500/20 text-green-400 border-green-500/30';
+      default:
+        return 'bg-gray-500/20 text-gray-400 border-gray-500/30';
     }
-  }
-
-  isRoleSelected(role: string): boolean {
-    return this.selectedRoles.includes(role);
   }
 }

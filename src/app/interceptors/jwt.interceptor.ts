@@ -39,10 +39,21 @@ export const jwtInterceptor: HttpInterceptorFn = (req, next) => {
       }
 
       // Handle 403 Forbidden errors (insufficient permissions)
-      // Don't redirect on login/register endpoints as 403 is expected for invalid credentials
-      if (error.status === 403 && !req.url.includes('/auth/')) {
-        console.warn('Forbidden: Insufficient permissions');
-        router.navigate(['/']);
+      // Also check for user not found errors which can happen with deleted users
+      if (error.status === 403) {
+        const errorMessage = error?.error?.message || '';
+        
+        // If user not found, clean token and redirect to auth
+        if (errorMessage.includes('User not found') || errorMessage.includes('UsernameNotFoundException')) {
+          console.warn('User no longer exists, removing token...');
+          jwtService.removeToken();
+          router.navigate(['/auth']);
+        } 
+        // Don't redirect on login/register endpoints as 403 is expected for invalid credentials
+        else if (!req.url.includes('/auth/')) {
+          console.warn('Forbidden: Insufficient permissions');
+          router.navigate(['/']);
+        }
       }
 
       return throwError(() => error);

@@ -64,18 +64,19 @@
         </div>
       </div>
 
-      <!-- Roles -->
+      <!-- Rol Actual (Solo lectura) -->
       <div>
         <label class="block text-sm font-medium text-gray-300 mb-3">
-          Roles
+          Rol Actual
         </label>
-        <div class="flex flex-wrap gap-2 sm:gap-3">
-          <button *ngFor="let role of availableRoles" type="button" (click)="toggleRole(role)" [ngClass]="{'bg-blue-600 border-blue-500': isRoleSelected(role), 'bg-gray-800/50 border-gray-700/50': !isRoleSelected(role)}" class="px-3 sm:px-4 py-2 text-sm sm:text-base border rounded-lg text-white transition-all duration-200 hover:border-blue-500/50">
-            {{ role.replace('ROLE_', '') }}
-          </button>
-        </div>
-        <div *ngIf="selectedRoles.length === 0 && editUserForm.touched" class="mt-2 text-xs sm:text-sm text-red-400">
-          Debe seleccionar al menos un rol
+        <div class="bg-gray-900/50 border border-gray-800/50 rounded-xl p-3 sm:p-4">
+          <span [class]="getRoleBadgeColor(currentRole)"
+                class="inline-flex px-3 py-1.5 text-sm font-semibold rounded-lg border">
+            {{ currentRole.replace('ROLE_', '') }}
+          </span>
+          <p class="text-xs text-gray-500 mt-2">
+            * El rol no puede ser modificado en esta versión
+          </p>
         </div>
       </div>
 
@@ -89,9 +90,9 @@
         </button>
         <button
           type="submit"
-          [disabled]="editUserForm.invalid || selectedRoles.length === 0"
-          [class.opacity-50]="editUserForm.invalid || selectedRoles.length === 0"
-          [class.cursor-not-allowed]="editUserForm.invalid || selectedRoles.length === 0"
+          [disabled]="editUserForm.invalid"
+          [class.opacity-50]="editUserForm.invalid"
+          [class.cursor-not-allowed]="editUserForm.invalid"
           class="w-full sm:w-auto px-4 sm:px-6 py-2.5 sm:py-3 text-sm sm:text-base bg-gradient-to-br from-blue-600 to-blue-700 text-white border border-gray-700/50 rounded-xl hover:border-gray-600 transition-all duration-200 shadow-[0_4px_12px_rgba(0,0,0,0.4)] hover:shadow-[0_6px_16px_rgba(0,0,0,0.5)] disabled:hover:shadow-[0_4px_12px_rgba(0,0,0,0.4)]">
           Guardar Cambios
         </button>

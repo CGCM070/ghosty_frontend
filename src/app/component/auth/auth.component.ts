@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 import { GhostComponent } from "./sections/ghost/ghost.component";
 import { ValidationService } from "../../service/validation.service";
 import { AuthService } from "../../service/auth.service";
+import { JwtService } from "../../service/jwt.service";
 import { LoginRequest, RegisterRequest } from "../../models";
 
 @Component({
@@ -24,6 +25,7 @@ export class AuthComponent implements OnInit {
     private fb: FormBuilder,
     private validationService: ValidationService,
     private authService: AuthService,
+    private jwtService: JwtService,
     private router: Router
   ) {
     this.createUserForm = this.fb.group({
@@ -35,6 +37,19 @@ export class AuthComponent implements OnInit {
   }
 
   ngOnInit() {
+    // Si ya está autenticado con un token válido, redirigir al dashboard
+    if (this.authService.isAuthenticated()) {
+      this.router.navigate(['/dashboard']);
+      return;
+    }
+    
+    // Si hay un token pero no es válido o el usuario no existe, limpiarlo
+    const token = this.jwtService.getToken();
+    if (token && !this.jwtService.isTokenValid()) {
+      console.warn('Invalid token found on auth page, cleaning up...');
+      this.jwtService.removeToken();
+    }
+    
     // Actualizar validadores cuando cambia el modo login/registro
     this.updateValidators();
   }
