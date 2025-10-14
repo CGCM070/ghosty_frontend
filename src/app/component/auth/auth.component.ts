@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -6,7 +6,8 @@ import { GhostComponent } from "./sections/ghost/ghost.component";
 import { ValidationService } from "../../service/validation.service";
 import { AuthService } from "../../service/auth.service";
 import { JwtService } from "../../service/jwt.service";
-import { LoginRequest, RegisterRequest } from "../../models";
+import { GoogleAuthService, GoogleUser } from "../../service/google-auth.service";
+import { LoginRequest, RegisterRequest, GoogleLoginRequest } from "../../models";
 
 @Component({
   selector: 'app-auth',
@@ -15,17 +16,19 @@ import { LoginRequest, RegisterRequest } from "../../models";
   templateUrl: './auth.component.html',
   styleUrl: './auth.component.css'
 })
-export class AuthComponent implements OnInit {
+export class AuthComponent implements OnInit, AfterViewInit {
   isLogin = true;
   createUserForm: FormGroup;
   loading = false;
   error: string | null = null;
+  googleButtonLoaded = false;
 
   constructor(
     private fb: FormBuilder,
     private validationService: ValidationService,
     private authService: AuthService,
     private jwtService: JwtService,
+    private googleAuthService: GoogleAuthService,
     private router: Router
   ) {
     this.createUserForm = this.fb.group({
@@ -52,6 +55,54 @@ export class AuthComponent implements OnInit {
     
     // Actualizar validadores cuando cambia el modo login/registro
     this.updateValidators();
+
+    // Initialize Google Sign-In
+    this.googleAuthService.initializeGoogleSignIn((response: GoogleUser) => {
+      this.handleGoogleSignIn(response);
+    });
+  }
+
+  ngAfterViewInit() {
+    // Render Google button after view is initialized
+    setTimeout(() => {
+      try {
+        this.googleAuthService.renderButton('google-signin-button', {
+          theme: 'outline',
+          size: 'large',
+          width: '100%',
+          text: 'continue_with'
+        });
+        // Marcar que el botón de Google se ha cargado
+        setTimeout(() => {
+          this.googleButtonLoaded = true;
+        }, 500);
+      } catch (error) {
+        console.warn('Google Sign-In button could not be rendered:', error);
+        // Mantener el botón de respaldo si falla
+        this.googleButtonLoaded = false;
+      }
+    }, 100);
+  }
+
+  handleGoogleSignIn(response: GoogleUser) {
+    this.loading = true;
+    this.error = null;
+
+    const googleLoginRequest: GoogleLoginRequest = {
+      token: response.credential
+    };
+
+    this.authService.loginWithGoogle(googleLoginRequest).subscribe({
+      next: (authResponse) => {
+        this.loading = false;
+        this.router.navigate(['/dashboard']);
+      },
+      error: (error) => {
+        console.error('Google login error:', error);
+        this.loading = false;
+        this.error = error.error?.message || 'Error al iniciar sesión con Google';
+      }
+    });
   }
 
   toggleLogin() {

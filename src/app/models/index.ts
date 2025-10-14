@@ -1,5 +1,6 @@
 export * from './request/login-request.model';
 export * from './request/register-request.model';
+export * from './request/google-login-request.model';
 export * from './response/auth-response.model';
 export * from './user.model';
 export * from './response/user-response.model';

@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, BehaviorSubject, tap } from 'rxjs';
-import { LoginRequest, RegisterRequest, AuthResponse, User } from '../models';
+import { LoginRequest, RegisterRequest, GoogleLoginRequest, AuthResponse, User } from '../models';
 import { JwtService } from './jwt.service';
 import { Router } from '@angular/router';
 import { environment } from '../../environments/environment';
@@ -36,6 +36,15 @@ export class AuthService {
    */
   register(request: RegisterRequest): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.API_URL}/register`, request).pipe(
+      tap(response => this.handleAuthResponse(response))
+    );
+  }
+
+  /**
+   * Login with Google
+   */
+  loginWithGoogle(request: GoogleLoginRequest): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${this.API_URL}/google`, request).pipe(
       tap(response => this.handleAuthResponse(response))
     );
   }
