@@ -13,24 +13,47 @@ export interface GoogleUser {
   providedIn: 'root'
 })
 export class GoogleAuthService {
-  private initialized = false;
+  private scriptLoaded = false;
+  private callback: ((response: GoogleUser) => void) | null = null;
 
   /**
    * Initialize Google Sign-In
    */
   initializeGoogleSignIn(callback: (response: GoogleUser) => void): void {
-    if (this.initialized) {
+    // Store the callback for later use
+    this.callback = callback;
+
+    // If script is already loaded, just setup the button
+    if (this.scriptLoaded && typeof google !== 'undefined' && google.accounts) {
+      this.setupGoogleButton(callback);
       return;
     }
 
-    // Load Google Sign-In script
+    // Check if script already exists in DOM
+    const existingScript = document.querySelector('script[src="https://accounts.google.com/gsi/client"]');
+    if (existingScript) {
+      // Script exists, wait for it to load
+      if (typeof google !== 'undefined' && google.accounts) {
+        this.scriptLoaded = true;
+        this.setupGoogleButton(callback);
+      } else {
+        // Script exists but not loaded yet, wait for it
+        existingScript.addEventListener('load', () => {
+          this.scriptLoaded = true;
+          this.setupGoogleButton(callback);
+        });
+      }
+      return;
+    }
+
+    // Load Google Sign-In script for the first time
     const script = document.createElement('script');
     script.src = 'https://accounts.google.com/gsi/client';
     script.async = true;
     script.defer = true;
     script.onload = () => {
+      this.scriptLoaded = true;
       this.setupGoogleButton(callback);
-      this.initialized = true;
     };
     document.head.appendChild(script);
   }
@@ -54,6 +77,15 @@ export class GoogleAuthService {
    */
   renderButton(elementId: string, options?: any): void {
     if (typeof google !== 'undefined' && google.accounts) {
+      const element = document.getElementById(elementId);
+      if (!element) {
+        console.warn(`Element with id '${elementId}' not found`);
+        return;
+      }
+
+      // Clear any existing content in the container
+      element.innerHTML = '';
+
       const defaultOptions = {
         theme: 'outline',
         size: 'large',
@@ -63,10 +95,17 @@ export class GoogleAuthService {
       };
 
       google.accounts.id.renderButton(
-        document.getElementById(elementId),
+        element,
         { ...defaultOptions, ...options }
       );
     }
+  }
+
+  /**
+   * Check if Google SDK is loaded
+   */
+  isGoogleLoaded(): boolean {
+    return typeof google !== 'undefined' && google.accounts !== undefined;
   }
 
   /**

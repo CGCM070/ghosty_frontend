@@ -1,4 +1,4 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { Component, OnInit, AfterViewInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -16,12 +16,14 @@ import { LoginRequest, RegisterRequest, GoogleLoginRequest } from "../../models"
   templateUrl: './auth.component.html',
   styleUrl: './auth.component.css'
 })
-export class AuthComponent implements OnInit, AfterViewInit {
+export class AuthComponent implements OnInit, AfterViewInit, OnDestroy {
   isLogin = true;
   createUserForm: FormGroup;
   loading = false;
   error: string | null = null;
   googleButtonLoaded = false;
+  private renderAttempts = 0;
+  private readonly MAX_RENDER_ATTEMPTS = 10;
 
   constructor(
     private fb: FormBuilder,
@@ -63,8 +65,26 @@ export class AuthComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    // Render Google button after view is initialized
-    setTimeout(() => {
+    // Try to render the button with retries
+    this.tryRenderGoogleButton();
+  }
+
+  ngOnDestroy() {
+    // Reset attempts when component is destroyed
+    this.renderAttempts = 0;
+  }
+
+  private tryRenderGoogleButton(): void {
+    if (this.renderAttempts >= this.MAX_RENDER_ATTEMPTS) {
+      console.warn('Max attempts reached for Google button rendering');
+      this.googleButtonLoaded = false;
+      return;
+    }
+
+    this.renderAttempts++;
+
+    // Check if Google SDK is loaded
+    if (this.googleAuthService.isGoogleLoaded()) {
       try {
         this.googleAuthService.renderButton('google-signin-button', {
           theme: 'outline',
@@ -72,16 +92,21 @@ export class AuthComponent implements OnInit, AfterViewInit {
           width: '100%',
           text: 'continue_with'
         });
-        // Marcar que el botón de Google se ha cargado
+        
+        // Mark button as loaded after successful render
         setTimeout(() => {
           this.googleButtonLoaded = true;
-        }, 500);
+        }, 300);
       } catch (error) {
         console.warn('Google Sign-In button could not be rendered:', error);
-        // Mantener el botón de respaldo si falla
         this.googleButtonLoaded = false;
       }
-    }, 100);
+    } else {
+      // Retry after a short delay
+      setTimeout(() => {
+        this.tryRenderGoogleButton();
+      }, 200);
+    }
   }
 
   handleGoogleSignIn(response: GoogleUser) {
