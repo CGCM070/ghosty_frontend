@@ -1,8 +1,9 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../../../service/auth.service';
 import { CardsComponent } from './cards/cards.component';
 import { CommonModule } from '@angular/common';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-navigation-cards',
@@ -10,10 +11,11 @@ import { CommonModule } from '@angular/common';
   templateUrl: './navigation-cards.component.html',
   styleUrl: './navigation-cards.component.css'
 })
-export class NavigationCardsComponent implements OnInit {
+export class NavigationCardsComponent implements OnInit, OnDestroy {
   currentIndex: number = 0;
   totalCards: number = 3;
   hasAdminRole: boolean = false;
+  private userSubscription?: Subscription;
 
   constructor(
     private authService: AuthService,
@@ -21,7 +23,17 @@ export class NavigationCardsComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    this.hasAdminRole = this.hasRole('ROLE_ADMIN');
+    // Subscribe to user changes to update hasAdminRole reactively
+    this.userSubscription = this.authService.currentUser$.subscribe(user => {
+      this.hasAdminRole = this.hasRole('ROLE_ADMIN');
+    });
+  }
+
+  ngOnDestroy(): void {
+    // Clean up subscription
+    if (this.userSubscription) {
+      this.userSubscription.unsubscribe();
+    }
   }
 
   navigateToProtected(): void {
