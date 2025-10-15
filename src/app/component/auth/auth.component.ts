@@ -89,7 +89,6 @@ export class AuthComponent implements OnInit, AfterViewInit, OnDestroy {
         this.googleAuthService.renderButton('google-signin-button', {
           theme: 'outline',
           size: 'large',
-          width: '100%',
           text: 'continue_with'
         });
         

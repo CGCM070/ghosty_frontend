@@ -1,3 +1,16 @@
 .form-glow {
     box-shadow: 0 0 15px rgba(74, 144, 226, 0.3);
 }
+
+/* Asegurar que el botón de Google ocupe el 100% del contenedor */
+#google-signin-button {
+  width: 100%;
+}
+
+#google-signin-button > div {
+  width: 100% !important;
+}
+
+#google-signin-button iframe {
+  width: 100% !important;
+}
