@@ -112,6 +112,9 @@ export class AuthComponent implements OnInit, AfterViewInit, OnDestroy {
     this.loading = true;
     this.error = null;
 
+    // Disable Google button by adding overlay
+    this.disableGoogleButton();
+
     const googleLoginRequest: GoogleLoginRequest = {
       token: response.credential
     };
@@ -125,8 +128,25 @@ export class AuthComponent implements OnInit, AfterViewInit, OnDestroy {
         console.error('Google login error:', error);
         this.loading = false;
         this.error = error.error?.message || 'Error al iniciar sesión con Google';
+        this.enableGoogleButton();
       }
     });
+  }
+
+  private disableGoogleButton() {
+    const googleButton = document.getElementById('google-signin-button');
+    if (googleButton) {
+      googleButton.style.pointerEvents = 'none';
+      googleButton.style.opacity = '0.5';
+    }
+  }
+
+  private enableGoogleButton() {
+    const googleButton = document.getElementById('google-signin-button');
+    if (googleButton) {
+      googleButton.style.pointerEvents = 'auto';
+      googleButton.style.opacity = '1';
+    }
   }
 
   toggleLogin() {
