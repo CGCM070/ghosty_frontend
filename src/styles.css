@@ -22,7 +22,7 @@
     pointer-events: none;
 }
 
-
+/*Podria ser el transition all directamente */
 .transition-smooth {
     transition: all 0.3s ease-in-out;
 }
